@@ -1,0 +1,43 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint when using this work or its companion calculations."
+title: "Marked length spectrum rigidity under a curvature condition on balls"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: "zxcipo753@gmail.com"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: "zxcipo753@gmail.com"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/zxcipo753/marked-length-rigidity-local-curvature-balls"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Marked length spectrum rigidity under a curvature condition on balls"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: "zxcipo753@gmail.com"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  version: "1.0.0"
+  date-released: "2026-12-26"
+  url: "https://github.com/zxcipo753/marked-length-rigidity-local-curvature-balls"
+keywords:
+  - marked length spectrum
+  - Anosov geodesic flow
+  - negative sectional curvature
+  - curvature pinching
+  - Burns–Katok conjecture
+  - geometric rigidity
+  - Gaussian transport

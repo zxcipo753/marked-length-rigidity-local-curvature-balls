@@ -1,0 +1,1923 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=158mm,textheight=239mm,centering,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154D64}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Marked length spectrum rigidity under a curvature condition on balls},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Global marked length rigidity with an Anosov source},
+  pdfkeywords={marked length spectrum, geodesic flow, negative curvature, Anosov flow, pinching}
+}
+\urlstyle{same}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{Marked length spectrum rigidity\\under a curvature condition on balls}
+\author{Peiwei Wu\quad Qian Peng\thanks{Corresponding author. \href{mailto:zxcipo753@gmail.com}{zxcipo753@gmail.com}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a closed Riemannian manifold with Anosov geodesic flow have the
+same marked length spectrum as a negatively curved target of the same
+dimension \(n\ge3\). We prove that an isometry realizes the marking
+if every target point admits a scale \(a>0\) such that
+\mbox{\(a^2\le-\sec\le 3a^2/2\)} on the entire closed ball of radius
+\(10/a\) about that point.
+The scale may vary from ball to ball. We construct targets with every
+prescribed global curvature ratio greater than one. The proof localizes
+the image of each sphere of directions under a normalized time
+conjugacy. A comparison with a spacelike graph in de Sitter space and
+an entropy estimate then force the projection of that image to be a
+single point. A separate example shows how variation of curvature can
+reverse the sign of the corresponding inequality on an isolated sphere.
+\end{abstract}
+
+\section*{Introduction}
+\pdfbookmark[1]{Introduction}{intro}
+The marked length spectrum records the length of a closed geodesic
+together with its free homotopy class. Burns and Katok
+\cite[Conjecture~3.1]{BK} asked whether these data determine a closed
+negatively curved manifold up to isometry. We give a global criterion
+in which only the target satisfies a pinching condition. In particular,
+in every dimension \(n\ge4\) the curvature can vary by an arbitrarily
+large factor across the target.
+
+Let \(M_1,M_2\) be smooth closed connected Riemannian manifolds of
+common dimension \(n\ge3\). Write \(g_i^t\) for the unit speed geodesic
+flows on \(SM_i\). Assume that \(g_1^t\) is Anosov and that \(M_2\) has
+strictly negative sectional curvature. A marking is an isomorphism
+\(\varphi\colon\pi_1M_1\to\pi_1M_2\) up to inner automorphism.
+Let \(\ell_i([\gamma])\) be the length of the closed geodesic in a
+nontrivial conjugacy class, counting iterates. We recall the uniqueness
+of these representatives in Section~\ref{sec:10}.
+
+\begin{theorem}
+Suppose that for every \(y\in M_2\) there is a number \(a=a_y>0\)
+such that for all tangent two-planes over the indicated closed ball,
+\begin{equation*}
+  a^2\le -\sec_2\le \tfrac32 a^2
+  \qquad\text{on }\overline B_{M_2}(y,10/a).
+  \tag{P}\label{eq:P}
+\end{equation*}
+If \(\ell_1([\gamma])=\ell_2([\varphi(\gamma)])\) for every
+\([\gamma]\ne[1]\), an isometry \(F\colon M_1\to M_2\) induces the
+given marking.
+
+Under the same geometric hypotheses, every time-preserving topological
+conjugacy \(SM_1\to SM_2\) is \(g_2^t\circ dF\) on unit vectors for an
+isometry \(F\) inducing its marking and a single constant \(t\in\mathbb R\).
+\end{theorem}
+
+The source may have arbitrary strictly negative curvature. More
+generally no sign condition on its curvature is needed once its
+geodesic flow is Anosov. The
+marking prescribes the outer isomorphism. We make no isotopy assertion.
+There is no closeness assumption on the metrics and no prescribed bound
+on diameter, injectivity radius or derivatives of curvature. No regularity of \(y\mapsto a_y\) is required.
+
+\begin{corollary}[Constant scale]\label{cor:constant}
+Both conclusions hold if a common rescaling of the two metrics puts
+all sectional curvatures of the target in \([-3/2,-1]\). Equivalently,
+the minimum of \(-\sec_2\) is at least \(2/3\) of its maximum.
+\end{corollary}
+
+\begin{corollary}[Variable scale]\label{cor:variable}
+Set \(\ell(y)=(\min_{\Pi\subset T_yM_2}(-\sec_2(\Pi)))^{-1/2}\).
+Suppose \(\ell\) is \(1/200\)-Lipschitz for the target distance and
+the ratio of the largest to the smallest value of \(-\sec_2\) at
+each point is at most \(6/5\). Then both conclusions hold, with no
+restriction on \(\max\ell/\min\ell\).
+\end{corollary}
+
+Corollary~\ref{cor:constant} follows by taking \(a=1\).
+Section~\ref{sec:8.1} proves Corollary~\ref{cor:variable} as part of a
+tradeoff between the two bounds. The distinction between local and
+global pinching can already be seen at
+\[
+   R=\frac{\max(-\sec_2)}{\min(-\sec_2)}=4.
+\]
+The examples in Section~\ref{sec:8.2} satisfy \eqref{eq:P} and
+attain both endpoints of \([-4,-1]\). The same construction realizes
+every \(R>1\). A complex hyperbolic manifold of complex dimension at
+least two also has \(R=4\), but the holomorphic and totally real planes
+at a single point already realize this ratio, violating \eqref{eq:P}. Pointwise
+pinching alone also leaves the variation across the ball uncontrolled.
+The argument does not cover all quarter-pinched targets or arbitrary
+negative curvature in higher dimensions.
+
+\subsection*{Related results and scope}
+\pdfbookmark[2]{Related results and scope}{literature}
+
+Otal \cite{Otal} and Croke \cite{Croke} proved marked length rigidity
+for negatively curved surfaces. Guillarmou, Lefeuvre and Paternain
+\cite[Theorem~1.1]{GLP} treat surfaces with Anosov geodesic flow.
+For the corresponding surface area comparison under length domination,
+see Cossarini and Sabourau \cite{CS}. In higher dimensions the
+locally symmetric case follows from the volume and entropy theorems
+of Hamenst\"adt \cite{Ham99} and Besson, Courtois and Gallot \cite{BCG}.
+A \(C^1\) Anosov splitting on one side suffices for the volume comparison
+\cite[Theorems~2.5--2.6 and the intervening discussion]{Bourbaki}.
+The equality criterion for the entropy argument uses local symmetry,
+as does the reference metric in Butt's quantitative comparison
+\cite[Theorem~B]{Butt}.
+
+For general negatively curved metrics, the local rigidity theorem
+of Guillarmou and Lefeuvre \cite[Theorem~1]{GL} and the stability
+results of Guillarmou, Knieper and Lefeuvre
+\cite[Theorems~1.1--1.2]{GKL} require a neighborhood of a reference
+metric. Condition~\eqref{eq:P} specifies no neighborhood for the
+competitor. In the boundary formulation, the circumcenter extension
+of Biswas \cite{Biswas} gives a quasi-isometry with an additive error.
+His rigidity theorem for compact deformations \cite[Theorem~1.1]{BisComp}
+requires agreement off a compact set upstairs. A deformation lifted
+from a closed manifold generally repeats on infinitely many translates.
+
+D'Ambrosio \cite[Theorems~1.2--1.3 and Corollary~1.4]{DAgeneric}
+obtains rigidity in generic smooth families with finitely many
+parameters, away from a prescribed closed parameter subset. This
+leaves open the status of an individual exceptional metric.
+In contemporaneous independent work dated December 25, 2026, with
+DOI registered December 26, 2026, D'Ambrosio \cite{DAthree} states
+marked rigidity for all pairs of negatively curved three-manifolds
+(Theorem~1.1) and isometry from time conjugacy in that setting
+(Theorem~1.4). His Theorems~1.2 and~1.3 give strict contact \(C^1\)
+regularity in every dimension without a Lipschitz hypothesis and
+volume equality for equal marked lengths in negative curvature.
+The proof there obtains a constant shift for the constructed lift.
+Its closing discussion isolates the integral inequality that remains
+in higher dimensions for that approach. Our proof is independent. Its main new global range for negatively
+curved pairs is \emph{every dimension \(n\ge4\)} under \eqref{eq:P}.
+It also gives an independent proof in dimension three under
+\eqref{eq:P} and allows a general Anosov geodesic flow on the source
+in all dimensions considered here.
+
+Our companion preprint \cite[Theorem~1.1]{WP} gives smooth strict
+contact regularity for a time conjugacy of smooth Anosov Reeb flows.
+For two negatively curved metrics on the same closed manifold,
+\cite[Corollary~1.2]{WP} gives smooth conjugacy, equality of volume
+and symplectic conjugacy of corresponding linear Poincar\'e maps.
+Goel \cite[Theorem~1.1]{Goel} also states smooth strict contact
+regularity in a preprint dated December 26, 2026. To obtain a base
+isometry one still has to show that a constant time translation of
+the conjugacy sends each unit sphere to a unit sphere. We include a
+short one-sided proof of the \(C^1\) regularity needed here, independent
+of all three preprint arguments.
+
+In our manuscript \emph{Marked lengths and a one-sided curvature
+interval}, Theorem~A treats negatively curved pairs with
+\(R\le21/20\). Its Theorem~B gives a conditional descent criterion
+for a fixed negatively curved target. It requires a flip-normalized
+\(C^1\) marked time conjugacy whose lifted image spheres all have
+sufficiently small projected diameter. A uniform choice of threshold
+there uses a common modulus of continuity of curvature in addition
+to dimension and curvature bounds. Here the width of the constant-scale interval
+increases from \(1/20\) to \(1/2\) after normalizing the minimum to one.
+The examples at \(R=3/2\) separate the two uniform classes, and those
+at \(R>3/2\) separate \eqref{eq:P} even from
+Corollary~\ref{cor:constant}. We derive the required radius for every
+fiber and prove the estimates up to that radius.
+
+\subsection*{Why comparison across a sphere is needed}
+\pdfbookmark[2]{Why comparison across a sphere is needed}{strategy}
+
+Write the normalized conjugacy on the sphere at \(x\) as
+\(v\mapsto(y_v,w_v)\). The vertical derivative has two parts,
+\(B=d_v y_v\) and \(C=\nabla_v w_v\). If all \(y_v\) coincide, the conjugacy descends to a map
+of the base. Thus the question is whether \(B=0\).
+We will see that \(C\) is invertible and that the slope \(T=BC^{-1}\)
+is symmetric. Its curvature energy is
+\(K=\tr(T^*(-R_w)T)\), where \(R_w\) is the target Jacobi operator.
+The orbit identity in \cite[Proposition~7.1]{WP}, proved below with
+the present hypotheses, gives the first inequality in
+\[
+ \tfrac12\int K\,d\mu_1
+ \ \le\ \int\log|\det C|\,d\mu_1
+ \ \le\ \tfrac{49}{100}\int K\,d\mu_1 ,
+\]
+where \(\mu_1\) is Liouville probability. The key estimate is the upper bound.
+We establish its analogue on each source sphere and then integrate
+over the base. The two bounds force \(K=0\) everywhere.
+
+The temporal rectangles, flip normalization, two-endpoint identity,
+de Sitter comparison and Gaussian estimates develop the argument of
+our interval manuscript. Three refinements enable the variable scale
+and the larger interval. First, a right-angle estimate for ideal
+endpoints controls the Busemann integral beyond the initial ball and
+puts the whole projected sphere in one comparison region
+(Section~\ref{sec:3}). Second, we compare at the midpoint of the
+curvature interval, combining an initial-value estimate for the
+connection with a fixed-endpoint estimate for its diagonal. A sine
+of radial distance supplies a centered vector
+(Section~\ref{sec:5}). Third, we retain the normal factor at every
+order of the Gaussian moment estimate. The displacement and derivative
+of a transport map then use separate parts of the same entropy
+(Sections~\ref{sec:4} and~\ref{sec:7}).
+
+The local example in \cite[Proposition~8.1]{WP} already gives the
+positive coefficient \(4/315\) for the unweighted logarithmic
+determinant on one sphere. In Section~\ref{sec:9} a varying curvature
+profile gives a positive coefficient even after subtracting \(K/2\).
+This limits what can be inferred from an isolated Legendrian sphere.
+These spheres need not come from a conjugacy.
+
+We first give the argument for negatively curved sources.
+Section~\ref{sec:10} supplies the additional steps for an Anosov
+source and for a prescribed conjugacy. Throughout, individual round
+spheres carry probability measure, \(m=n-1\), \(\|\cdot\|\) denotes
+the operator norm, and \(|\cdot|\) denotes vector length or the
+Hilbert--Schmidt norm. Finite decimals used in inequalities are exact
+rationals.
+\section{From the marking to a differentiable conjugacy}\label{sec:1}
+
+We use the classical orbit equivalence for closed negatively curved
+manifolds, followed by Liv\v{s}ic's theorem. The universal covers are
+contractible, so the marking is induced by a homotopy equivalence. Its
+lift induces the equivariant identification of ideal boundaries. The
+orbit equivalence takes ordered endpoints to the identified ordered
+endpoints. Equality of marked periods makes the time change cohomologous
+to unit speed. Translation on target orbits by the transfer function
+gives a time-preserving homeomorphism \(\Phi\colon SM_1\to SM_2\), with an
+equivariant lift having these same endpoints. For this construction
+see Butt \cite[Construction~2.1]{Butt}, Gogolev and Rodriguez Hertz
+\cite{GRH} and the Liv\v{s}ic theorem \cite{Liv}. The argument in
+Section~\ref{sec:10.3} also constructs this time conjugacy directly.
+Theorem~1.1 of \cite{GRH} assumes \(C^r\) weak distributions for
+both flows, with \(r\ge1\). See also Hamenst\"adt \cite{Ham93} for
+regular splittings and Gogolev and Rodriguez Hertz
+\cite[Corollary~1.13]{GRH2} for smoothness when both contact flows
+are \(2\)-pinched in the dynamical sense. We need only a Lipschitz
+bound on the target distributions.
+
+\subsection{Bounds on the target bundles}\label{sec:1.1}
+
+Use the usual horizontal and covariant vertical coordinates on the
+contact plane. The strong unstable and stable subspaces are graphs
+of \(U\) and \(-S\), where \(U,S\) are positive symmetric operators on
+the perpendicular space. They are the transverse Hessians of the
+backward and forward Busemann functions, respectively. We use the
+standard Jacobi field description of these spaces and the smooth
+strong plaques, H\"older bundles and local product structure of smooth
+compact Anosov flows.
+
+Here is a comparison fact used several times. If
+\(a^2\le -\sec\le b^2\) along the first \(l\) units of a ray, the
+transverse Hessian at its origin for the Busemann function increasing
+away from its endpoint lies between
+\(a\tanh(al)I\) and \(b\coth(bl)I\).
+Indeed, for the distance to a point farther along the ray, the transverse
+Hessian quadratic form is the minimum index form for the prescribed
+initial vector and zero terminal vector. Dropping the nonnegative tail
+and allowing the value at \(l\) to be free gives the constant-\(a\)
+minimum with Neumann terminal condition. Taking a test field vanishing
+at \(l\) and thereafter gives the constant-\(b\) Dirichlet bound. The
+scalar solutions are proportional to \(\cosh(a(l-t))\) and
+\(\sinh(b(l-t))\). Take the usual horosphere limit. All these
+comparisons can be made on the universal cover, where the lifted
+balls satisfy~\eqref{eq:P}.
+
+Let \(k(y)=\min_{\Pi\subset T_yM_2}\sqrt{-\sec_2(\Pi)}\). Applying the
+comparison with \(l=10/a\) at a center in~\eqref{eq:P} yields
+\begin{equation*}
+   .79 k(y) I \le U,S\le 1.30 k(y) I .
+ \tag{1.1}\label{eq:1.1}
+\end{equation*}
+Indeed \(a\le k(y)\le\sqrt{3/2}\,a\),
+\(\tanh 10>.9996\), and \(\sqrt{3/2}\coth 10<1.25\).
+
+For clarity, the following graph transform proves the needed Lipschitz
+regularity. This also explains the role of relative expansion rates,
+as in Hasselblatt \cite{Hass}.
+Let \(g=g_2^t\), \(t>0\), and write
+\(I_t(z)=\int_0^t k(\pi g_2^s z)\,ds\).
+Along stable and unstable fields, the logarithmic derivative of the
+horizontal length is the Rayleigh quotient of \(-S\) and \(U\),
+respectively. Horizontal lengths on either graph are uniformly
+equivalent to full lengths by compactness. Thus, up to fixed factors,
+\[
+ \|dg_z|_{E^s}\|,\ \|(dg_z|_{E^u})^{-1}\|\le e^{-.79 I_t(z)},
+ \qquad \|dg^{-1}_{gz}\|\le C_0 e^{1.30 I_t(z)}.
+\]
+For the last estimate use also the uniformly transverse splitting with
+the flow direction. In the Grassmann bundle of \(m\)-planes in the
+contact bundle the vertical derivative of \(P\mapsto dg_z P\) at
+\(E^u_z\) has norm at most \(C_1 e^{-1.58 I_t(z)}\). Indeed in graph
+coordinates it acts by \(H\mapsto dg_s H(dg_u)^{-1}\), with subscripts
+denoting restrictions. Smooth auxiliary norms and these graph norms
+are uniformly equivalent.
+
+As \(\min k>0\), choose a fixed large \(t\) so that both this derivative
+norm and its product with \(\|dg^{-1}_{gz}\|\) are uniformly below one.
+The strict bounds persist on a small tube about the section. Approximate
+the continuous section uniformly by a smooth one in the tube, for example
+by smoothing orthogonal projectors and using spectral projection.
+Iteration of the transform \(P'(gz)=dg_z P(z)\) converges uniformly to
+\(E^u\) by fiber contraction. Small fiber balls stay in the tube by
+the same derivative estimate on radial arcs. Using a smooth connection
+to differentiate transformed sections gives
+\(\sup|\nabla P'|\le C_t+q\sup|\nabla P|\), with \(q<1\) the product
+bound. The term from the base derivative of the smooth fixed-time
+transform is bounded on the tube. This proves a uniform Lipschitz
+bound and hence Lipschitz regularity of the limit. Time reversal handles
+\(E^s\). Adding the smooth flow direction gives Lipschitz weak bundles.
+
+\subsection{Temporal rectangles}\label{sec:1.2}
+
+\begin{lemma}\label{lem:1}
+For two smooth contact Anosov Reeb flows on closed manifolds,
+a time-preserving homeomorphism is a \(C^1\) diffeomorphism if the target
+weak stable and weak unstable distributions are Lipschitz. It preserves
+the normalized contact forms.
+\end{lemma}
+
+\begin{proof}
+Work on a local transversal through a point, projecting along
+the flow. The weak leaves project to transverse plaques, called horizontal
+and vertical here. The strong lifts of paths in them annihilate the
+contact form. In coordinates supplied by a flow box the contact form is
+\(dt+\beta\), with \(\beta\) independent of \(t\), so a circuit of four
+such lifted legs changes the time coordinate by \(-\oint\beta\). The
+time conjugacy carries strong leaves to strong leaves by the asymptotic
+characterization. It descends locally to a homeomorphism of transversals
+by projecting along the target flow. Indeed projection after the inverse
+conjugacy gives its local inverse, on smaller boxes. It carries projected
+weak plaques into the corresponding plaques and thus matches their
+intersections. All the strong lifts stay local after shrinking the boxes,
+by uniform continuity and the local dynamical description of the plaques.
+The conjugacy therefore preserves this number with its sign. This uses
+only the endpoints of the four legs. Rectifiability of image paths is
+unnecessary. The lift along any one leg has its endpoint specified by
+the local strong plaque.
+
+Use coordinates \((u,s)\) on the transversal straightening the two
+central plaques to the axes. These changes of chart have uniformly
+bounded first and second derivatives on smaller boxes. Take frames
+in the two central spaces dual under the symplectic pairing at the
+center. The pairing is nondegenerate since the two spaces are
+complementary Lagrangians. They are Lagrangian by flow invariance and
+contraction in one time direction. We use the same orientation of the
+circuit in both boxes so that its leading term is \(x\cdot y\). Denote
+the time by \(\Delta_i(x,y)\) for the central points \((x,0),(0,y)\)
+and fourth vertex at the plaque intersection. Uniformly in the base
+points, for a source H\"older exponent \(0<\theta<1\),
+\begin{equation}
+\begin{aligned}
+ \Delta_1(x,y)&=x\cdot y+O(r^{2+\theta}) \quad (|x|,|y|\le r),\\
+ \Delta_2(X,Y)&=X\cdot Y+O(|X||Y|(|X|+|Y|)).
+\end{aligned}
+ \label{eq:1}
+\end{equation}
+The \emph{product} in the second estimate matters even for very thin
+rectangles. Here are details. In the source, the slopes in a box of size
+\(O(r)\) are \(O(r^\theta)\). The opposite edges, parametrized over
+straight segments in their plaque coordinates, differ from the straight
+rectangle by \(O(r^{1+\theta})\) and have length \(O(r)\). In the target,
+a horizontal graph has slope at most \(C|s|\), since its distribution is
+Lipschitz and horizontal on \(s=0\). A vertical graph has slope at most
+\(C|u|\). Along a horizontal segment starting at \((0,Y)\) the vertical
+coordinate is bounded by \(2|Y|\) by Gr\"onwall, and the other estimate
+holds with the roles exchanged. Consequently the fourth vertex has
+components bounded by \(2|X|,2|Y|\), and differs from \((X,Y)\) by
+\(O(|X||Y|)\). The linear interpolations to the straight edges then
+have total area \(O(|X||Y|(|X|+|Y|))\). The short segments at common
+vertices cancel. Stokes' theorem on these strips and on the straight
+rectangle gives~\eqref{eq:1}, including the error from replacing \(d\beta\) by
+its central value. The same argument gives the stated coarser source
+estimate. All charts, frames and constants can be chosen locally
+continuously and uniformly on a finite cover.
+
+Write \(f,g\) for the two maps on the central plaques, centered at
+the chosen points in the two transversals. They are local homeomorphisms
+taking \(0\) to \(0\), and
+\[
+   \Delta_2(f(x),g(y))=\Delta_1(x,y).
+\]
+Both are uniformly H\"older on the plaques. Indeed, two points on a local
+strong unstable plaque at distance \(r\) stay within a chosen small
+plaque size for forward time \(c\log(1/r)-O(1)\) by the uniform upper
+expansion bound. Their images remain close throughout by uniform
+continuity and belong to one local unstable plaque at the final time
+(the image of the intervening short arc stays in the local box).
+Backward contraction on the target gives the claimed power bound. Use
+the other time direction for the stable plaques.
+
+Put \(R=\max_{|x|\le r}|f(x)|\). For each \(|y|=r\), test \(x=y\) in the
+dual coordinates. Equation~\eqref{eq:1} gives \(r^2/2\le2R|g(y)|\) for small \(r\).
+By openness and the boundary of the image of the closed ball,
+\(g(B_r)\) contains the ball of radius \(r^2/(8R)\). In particular
+\(r^2/R=O(r^\alpha)\) for some \(\alpha>0\), as is \(R\). Take \(y_j\)
+in that ball's preimage with \(g(y_j)=r^2 e_j/(8R)\). Now the two
+errors in~\eqref{eq:1} are \(O(r^{2+\eta})\) with
+\(\eta=\min(\theta,\alpha)>0\) uniformly for \(|x|\le r\). Thus there
+is a linear map \(D_r\) with
+\begin{equation}
+  \sup_{|x|\le r}|f(x)-D_rx|\le C Rr^\eta,\qquad
+       (D_rx)_j=(8R/r^2)\,x\cdot y_j .
+ \label{eq:2}
+\end{equation}
+This choice of tests avoids assuming that \(g\) maps a ball to a set of
+bounded eccentricity. The operator norm of \(D_r\) is at most
+\((1+Cr^\eta)R/r\), whence
+\(R(r/2)\le(\tfrac12+C'r^\eta)R(r)\). The dyadic product is finite, so
+\(R(r)\le C''r\) uniformly. Comparing~\eqref{eq:2} on nested dyadic balls gives
+\(\|D_r-D_{r/2}\|=O(r^\eta)\). The limit gives the derivative of \(f\)
+with uniform remainder \(O(r^{1+\eta})\). The same proof gives that of
+\(g\). In continuous leaf frames these derivatives are continuous by
+uniform convergence of difference quotients. Strong lifts are smooth
+along each central plaque, so the same assertions hold before projection.
+
+Along flow lines the derivative is prescribed by unit speed. Together
+the three derivatives give a continuous linear map on the tangent
+bundle. For clarity, connect nearby points at distance \(r\) by one
+strong stable leg, one flow leg and one strong unstable leg, in a local
+product box. Each length is \(O(r)\) by transversality and the small
+graph slopes, with the flow adjustment also \(O(r)\). Summing the
+increments in smooth charts and using continuity of the three
+derivatives gives the total derivative, with error \(o(r)\). Dividing
+the rectangle identity for \(tx,ty\) by \(t^2\) and taking the limit
+shows the two leaf derivatives are dual isomorphisms. Together with
+the flow direction this gives a \(C^1\) diffeomorphism. The contact
+form has kernel the sum of the strong spaces and takes value one on the
+flow generator. These properties give \(\Phi^*\alpha_2=\alpha_1\).
+The derivative on the contact planes is symplectic by the same duality
+(or by differentiating the form equality weakly).
+\end{proof}
+
+Write \(\iota_i(x,v)=(x,-v)\) and \(g_i^t\) for the flows. The lift of
+\(\iota_2\Phi\iota_1\) has the same ordered endpoints as \(\Phi\), so
+it is \(g_2^{a(v)}\Phi\) for a real continuous deck-invariant function.
+The time is unambiguous on the cover, is flow invariant, and is constant
+by transitivity. Replacing \(\Phi\) by \(g_2^s\Phi\) changes the offset
+to \(a-2s\). Thus \(s=a/2\) is uniquely selected. The inverse has
+offset \(-a\) before this change and becomes \(\Phi^{-1}g_2^{-a/2}\).
+Both normalized maps commute with the flips. Below this normalization
+is always used.
+
+\section{The orbit lower bound}\label{sec:2}
+
+The conjugacy identifies orbits, but its projection could still
+depend on the initial direction. We measure that dependence along
+one orbit at a time. The following argument gives the energy identity
+of \cite[Proposition~7.1]{WP} at \(C^1\) regularity, using only positivity
+of the sum of the source horosphere forms. The vertical derivative of
+the foot, denoted by \(A\) in that proposition, is \(B\) here.
+
+Use \(R_w h=R(h,w)w\), so the curvature tensor for curvature \(-1\)
+is \(R_0(a,b)c=\langle a,c\rangle b-\langle b,c\rangle a\).
+In horizontal and covariant vertical coordinates we use
+\[
+ d\alpha((h,k),(h',k'))=\langle k,h'\rangle-\langle k',h\rangle .
+\]
+Write the differential on the contact planes at
+\(\Phi(x,v)=(y,w)\) as
+\[
+   \begin{pmatrix} A&B\\ D&C\end{pmatrix}
+   : v^\perp\oplus v^\perp\longrightarrow
+   w^\perp\oplus w^\perp .
+\]
+In particular \(B\,dv=d_v y\), \(C\,dv=\nabla_v w\). The moving-foot
+connection is essential here. Each graph of strong directions is
+mapped onto its counterpart. In the decomposition
+\((h,k)=(p,Up)+(q,-Sq)\) of a nonzero transported vertical vector,
+symplecticity implies \(p^*(U+S)q<0\), where stars denote metric
+transposes. Indeed the pairing \(d\alpha\) of the first graph vector
+with the second equals this scalar. In the source the two foot
+components are \(p_1,-p_1\), and the same pairing is
+\(-p_1^*(U_1+S_1)p_1<0\). The source sum is positive by negative
+curvature, or by Section~\ref{sec:10.2} in the extension. Now
+\((U+S)p=k+Sh\) and \((U+S)q=Uh-k\), which gives
+\[
+   (k+Sh)^*(U+S)^{-1}(k-Uh)>0 .
+\]
+The matrix \(S(U+S)^{-1}U=(S^{-1}+U^{-1})^{-1}\) is positive
+definite. Thus \(k\ne0\), so \(C\) is invertible. The transported
+vertical plane is Lagrangian, hence \(T=BC^{-1}\) is symmetric.
+Replacing \(h=Tk\) by \(tTk\) for \(0\le t\le1\) preserves strict
+positivity by concavity. Indeed the coefficient of \(t^2\) is
+\(-h^*(S^{-1}+U^{-1})^{-1}h\), and both endpoint values are
+positive. Neither \(U^{-1}-tT\) nor \(S^{-1}+tT\) can
+then be singular, since a kernel vector would make one factor
+vanish. Both pencils are positive at \(t=0\), so
+\begin{equation*}
+   -S^{-1}<T<U^{-1}.
+ \tag{2.1}\label{eq:2.1}
+\end{equation*}
+
+Let \(K=\tr (T^*(-R_w)T)\ge0\) and let \(X\) denote
+differentiation along the flow in parallel frames. The derivative
+cocycle of the conjugacy is differentiable along each orbit even for
+\(\Phi\in C^1\), since it is obtained from its initial value by the
+two smooth linearized flows. Their Jacobi generators have block rows
+\((0,I)\) and \((-R,0)\), giving
+\(XB=C-A\) and \(XC=-R_w B-D\). Symplecticity gives
+\(C^*A-B^*D=I\), so \(T=T^*\) implies \(A-TD=C^{-*}\). Consequently
+\[
+ \begin{aligned}
+ XT&=(C-A)C^{-1}+T(R_w B+D)C^{-1}\\
+   &=I-C^{-*}C^{-1}+TR_wT .
+ \end{aligned}
+\]
+Integrating its trace against normalized Liouville measure \(\mu_1\)
+and using the singular values \(\sigma_j\) of \(C\) gives
+\begin{equation}
+\begin{aligned}
+ \int (m-|C^{-1}|^2)\,d\mu_1 &= \int K\,d\mu_1,\\
+ 2\int\log|\det C|\,d\mu_1
+ &=\int\left(K+\sum_j(\sigma_j^{-2}-1+2\log\sigma_j)\right)d\mu_1
+ \ \ge\int K\,d\mu_1.
+\end{aligned}
+ \label{eq:3}
+\end{equation}
+The differentiation under the integral is valid by continuity on
+the compact bundle. The scalar inequality here is \(s-1-\log s\ge0\)
+at \(s=\sigma_j^{-2}\). This step is done once, in fixed units.
+
+\section{A boundary estimate at the scale of one image sphere}\label{sec:3}
+
+Work on the universal covers with identified ideal boundaries. Put
+\(\beta_\xi(p,q)=\lim_{a\to\xi}(d(p,a)-d(q,a))\).
+For fixed \(x\), denote \(\Phi(x,z)=(y_z,w_z)\) and let \(\xi\) be
+the forward endpoint. Set \(b_{x,y}(\xi)=\beta^2_\xi(y,y_z)\).
+Changing \(x\) to \(x'\) adds \(\beta^1_\xi(x,x')\) to this function.
+Indeed rays toward the same endpoint with equal horospherical coordinate
+are strongly asymptotic. In particular the source ray from \(x\) at
+time \(t+\beta^1_\xi(x,x')\) is asymptotic with zero offset to the
+one from \(x'\) at time \(t\). The lift respects this equivalence
+and the unit-speed time offset by equivariance, uniform continuity
+on small scales and the time conjugacy.
+
+For distinct endpoints \(\xi,\eta\), take any point \(o\) on their
+unique connecting line and put
+\[
+ (\xi\mid\eta)^i_p
+   =\tfrac12\big(\beta^i_\xi(p,o)+\beta^i_\eta(p,o)\big).
+\]
+Moving \(o\) along the line changes the two terms by opposite amounts.
+On the negatively curved target this is the Gromov product. On the
+Anosov source we use precisely this half-sum, with the line given by
+Section~\ref{sec:10.2}. Its nonnegativity follows from minimization
+alone. Indeed, if \(o=\gamma(0)\) and \(\gamma\) parametrizes the line
+at unit speed, then
+\[
+ d(p,\gamma(t))+d(p,\gamma(-t))\ge d(\gamma(t),\gamma(-t))=2t
+ \qquad(t>0).
+\]
+Subtract \(2t\) and let \(t\to\infty\). No curvature comparison on the
+source is needed. Moving \(x\) to the source line, where the
+image feet in opposite directions agree, gives
+\begin{equation}
+ b_{x,y}(\xi)+b_{x,y}(\eta)
+  =2\big((\xi\mid\eta)^2_y-(\xi\mid\eta)^1_x\big).
+ \label{eq:4}
+\end{equation}
+Here superscripts identify the manifold. If \(y=y_v\), the two ends
+of \(w_v\) have zero \(b\)-value. Choose one of them, \(\eta\), making
+angle at least \(\pi/2\) with the direction to \(\xi\) at \(y\). Hence
+\(b_{x,y}(\xi)\le2(\xi\mid\eta)^2_y\) by nonnegativity of the source
+product. We bound this last expression using only a finite initial
+segment at the chosen scale and a summable tail.
+
+\subsection{Control beyond the comparison ball}\label{sec:3.1}
+
+Select any image foot \(y_0\). Multiply lengths on both manifolds by
+the scale \(a\) chosen at \(y_0\) in~\eqref{eq:P}, so \(1\le-\sec_2\le1.5\) on
+\(\overline B(y_0,10)\). The assumption~\eqref{eq:P} itself is scale invariant.
+Suppose \(d(y,y_0)\le1.4\) and \(\angle_y(\xi,\eta)\ge\pi/2\).
+Let \(\gamma\) be the unit ray from \(y\) to \(\eta\). Set \(f(t)=\beta^2_\xi(\gamma(t),y)\), so \(f(0)=0\), \(f'(0)\ge0\).
+The product satisfies
+\[
+  2(\xi\mid\eta)^2_y=\lim_{t\to\infty}(t-f(t))
+   =\int_0^\infty (1-f'(t))\,dt .
+\]
+For the first equality, take points on the two rays at parameters
+\(s,t\) and use \(s+t\) minus their distance. With \(t\) fixed the
+limit in \(s\) equals \(t-f(t)\). The expression is increasing separately
+in both parameters. At large parameters one can replace the ray points
+by points on the connecting line with the same respective horosphere
+coordinates, up to vanishing errors by strong asymptoticity. Distances
+on this line give exactly the sum defining twice the product.
+
+If \(u(t)\) is any lower bound for the transverse Hessian of this
+Busemann function, then \(f''\ge u(1-f'^2)\) and
+\(f'(t)\ge\tanh\int_0^t u(s)ds\). This includes the constant derivative
+one case. For \(0\le t\le T_0=4.3\) we can use \(u_0=.9996\), since
+a further segment of length \(4.3\) in any direction stays in the
+ball by \(1.4+4.3+4.3=10\), and \(\tanh 4.3>.9996\).
+
+Starting at \(\gamma(T_0)\), take consecutive segments of lengths
+\(10/a_j\), \(j\ge1\), choosing \(a_j\) by~\eqref{eq:P} at the initial
+point of segment \(j\). The curvature is bounded on the compact
+quotient, so the scales are bounded above and the segments cover
+the remaining ray. Overlap at an endpoint gives \(a_1\ge .8\),
+\(a_{j+1}\ge .8a_j\). At any point on segment \(j\), the scale in
+\eqref{eq:P} centered there is at least \(a_j/\sqrt{1.5}\). The first comparison
+in Section~\ref{sec:1} thus allows \(u=.8a_j\) throughout that segment.
+Writing \(U(t)=\int_{T_0}^t u(s)ds\) on this tail, we have
+\[
+ \int_{T_0}^\infty e^{-2U(t)}dt
+ \le \sum_{j\ge1}\frac{(5/4)^j e^{-16(j-1)}}{1.6}<.8 .
+\]
+Since \(1-\tanh s\le 2e^{-2s}\), for \(\lambda=.999\) we conclude
+\begin{equation}
+ 2(\xi\mid\eta)^2_y\le\frac{\log 2}{u_0}
+   +1.6e^{-2u_0 T_0}<\frac{\log 2}{\lambda}.
+ \label{eq:5}
+\end{equation}
+The first summand bounds the initial integral by extending the
+constant-rate comparison to infinity just for that integral.
+
+\subsection{Localization and change of units}\label{sec:3.2}
+
+For any \(y_z\), take the segment from \(y_z\) to \(y_0\). Of the two
+Busemann functions based at \(y_z\) toward the ends of \(w_z\), choose
+one with nonnegative initial derivative on the segment. It stays
+nondecreasing by convexity. Its value at \(y_0\) is at most
+\(\log 2/\lambda\) by~\eqref{eq:4}--\eqref{eq:5} applied with \(y=y_0\). Along the last
+\(\min(d(y_z,y_0),1.4)\) units its transverse Hessian is at least
+\(\lambda I\). On this subsegment the exponential of \(\lambda\) times
+the function has second derivative at least \(\lambda^2\) times
+itself, initial value at least one and nonnegative initial derivative.
+Thus
+\[
+ \cosh\big(\lambda\min(d(y_z,y_0),1.4)\big)\le2 .
+\]
+As \(D_0=\arcosh 2<1.317<1.4\lambda\), all feet and their
+closed convex hull are in the ball of radius \(1.4\) about \(y_0\).
+Up to this point we have used~\eqref{eq:5} only at \(y_0\).
+
+Now~\eqref{eq:5} applies at every image foot and \(b_{x,p}(\xi)\le\log 2/\lambda\)
+on the entire hull by convexity in \(p\). Change lengths once more by
+the factor \(\lambda\). In these units, for every \(p\) in the hull and
+every image pair \((y,w)\), let \(Y=\exp_p^{-1} y=rN\), and write
+\(u=P^{-1}w\) for radial parallel transport \(P\colon T_p\to T_y\). Then
+\begin{equation}
+  \cosh r+|\langle N,u\rangle|\sinh r\le2,\qquad 0\le r\le D_0 .
+ \label{eq:6}
+\end{equation}
+In fact both Busemann functions based at \(y\) have value at most
+\(\log 2\) at \(p\) and transverse Hessian at least one along the
+segment. Apply the exponential comparison from \(y\) to \(p\) to
+both, with the two actual opposite initial derivatives.
+At \(r=0\) take any unit \(N\). All vector formulas using the radial
+coordinate extend by continuity, and the radial and transverse stretch
+bounds used below agree there.
+
+Throughout the hull in these units we have
+\begin{equation}
+  1\le-\sec_2\le1.504,\quad U,S\ge I,\quad
+  \|T\|\le1,\quad K\ge |T|^2 .
+ \label{eq:7}
+\end{equation}
+Indeed \(1.5/\lambda^2<1.504\), and~\eqref{eq:2.1} gives the slope bound.
+The common rescaling for this fiber multiplies the metric lengths of
+horizontal components by the scale factor, leaving angular lengths
+unchanged under the canonical identification of unit bundles. Thus
+the matrix \(C\) in orthonormal coordinates is unchanged, \(T\) is
+multiplied by the scale factor and \(R_w\) is divided by its square.
+In particular \(K\) is unchanged. All subsequent estimates on a
+single fiber use~\eqref{eq:6}--\eqref{eq:7}. Their final statement involves only
+scale-invariant quantities.
+
+\section{Two inequalities for sphere measure}\label{sec:4}
+
+The direction variable used below has law \(\rho\,ds\) on \(S^{n-1}\).
+Write \(\mathcal D=\int\rho\log\rho\,ds\). The first estimate bounds a power of the
+area density. In Section~\ref{sec:7}, the fact that the power exceeds
+one will leave a negative multiple of \(\mathcal D\) in the upper bound.
+The second estimate uses this entropy to control the size of a centered
+vector after the change of measure. Both estimates use standard Gaussian measure \(\Gamma\)
+on \(\mathbb R^n\).
+
+We recall two elementary facts. For a centered Lipschitz function
+\(H\) of at most linear growth put
+\[
+  W_H=\nabla(-\mathcal L)^{-1}H
+      =\int_0^\infty e^{-t}P_t(\nabla H)\,dt,\qquad
+  \mathcal L=\Delta-x\cdot\nabla .
+\]
+Here \(P_t H(x)=\int H(e^{-t}x+\sqrt{1-e^{-2t}}y)d\Gamma(y)\).
+Integrate \(-\partial_t P_tH=-\mathcal L P_tH\) against a smooth
+test function \(g\), using \(\nabla P_tH=e^{-t}P_t\nabla H\) and
+\(P_tH\to0\) in \(L^2(\Gamma)\). Gaussian integration by parts gives
+\(\int H g\,d\Gamma=\int W_H\cdot\nabla g\,d\Gamma\).
+For vector-valued \(H\) we work componentwise, so an operator norm
+bound on \(DH\) also bounds \(W_H\). The Hermite decomposition has eigenvalues
+\(j\) for \(-\mathcal L\) on degree \(j\). Thus a centered even
+vector \(H\) satisfies \(\int |W_H|^2\le\tfrac12\int |H|^2\).
+For an odd scalar \(H\) only degree one can have eigenvalue below
+three, and its degree-one squared norm is
+\(|\int\nabla H\,d\Gamma|^2\) by integration by parts.
+
+\subsection{A power of the area density}\label{sec:4.1}
+
+\begin{lemma}\label{lem:2}
+Let \(f\colon S^{n-1}\to\mathbb R\) be odd and \(C^1\). Put
+\[
+ Z_*=f s+\nabla_{S}f,\qquad
+ J_0=\sqrt{1-|Z_*|^2}\,(1-f^2)^{-n/2},\qquad
+ Q=.843,\quad p=1.13 .
+\]
+If \(|Z_*|^2\le Q\) and \(\big|\int Z_*ds\big|\le\|Z_*\|_2/5\), then
+\begin{equation}
+   \int J_0^p\,ds\le1 .
+ \label{eq:8}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set \(H(x)=|x| f(x/|x|)\) with value zero at zero, and
+\(r_*=|\nabla H|=|Z_*|\) off zero. Define
+\(M_j=\int H^{2j}d\Gamma\), \(A_*=\int r_*^2d\Gamma\).
+The homogeneous extension is Lipschitz since \(r_*\le\sqrt Q\).
+The squared norm of its degree-one component is
+\(\big|\int Z_*\,ds\big|^2\le A_*/25\). The odd spectral estimate gives
+\[
+  3M_1\le A_*+2\Big|\int Z_*\,ds\Big|^2
+   \le (1+2/25)A_* .
+\]
+In addition, for \(j\ge1\), testing against \(H^{2j+1}\) gives
+\begin{equation}
+ M_{j+1}\le(2j+1)\sqrt Q\int H^{2j}r_*\,d\Gamma
+   \le(2j+1)Q M_j .
+ \label{eq:9}
+\end{equation}
+Here \(|W_H|\le\sqrt Q\), and polynomial growth permits cutoff and
+approximation. We will use the first inequality, which retains the
+local gradient.
+
+Let \(F(t)=(1-t^2)^{p/2}\), \(c_0=F(\sqrt Q)\), \(v=pQ<1\),
+\(d_j=(2j+1)/(2j+2)\), \(b_j=(p/2)^j/j!\). Independence of Gaussian
+radius and direction and \((1-f^2)^p\ge1-p f^2\) imply
+\begin{equation}
+ \int J_0^p ds
+ \le \int F(r_*) e^{pH^2/2} d\Gamma
+ = \sum_{j\ge0} b_j\int H^{2j} F(r_*)\,d\Gamma .
+ \label{eq:10}
+\end{equation}
+Indeed, integrating the exponential in the radial variable gives
+\((1-pf^2)^{-n/2}\), finite since \(pQ<1\). For the constant term
+use \(F(t)\le1-pt^2/2\). Simply bounding \(F\) by one in the remaining
+terms and iterating the second bound in~\eqref{eq:9} would require
+\[
+ \frac{1+2/25}{3Q}\big((1-pQ)^{-1/2}-1\big)\le p/2
+\]
+to absorb the resulting series. The left side exceeds \(1.53\),
+whereas \(p/2=.565\). To retain the factor \(F\) at each order, put
+\[
+ B_j=c_0\sum_{k\ge0}v^k\prod_{i=j}^{j+k-1}d_i,\qquad j\ge1.
+\]
+These numbers are bounded by \(c_0/(1-v)\), increase in \(j\), and
+satisfy \(B_j=c_0+v d_j B_{j+1}\). For \(j=1\) the product of length \(k\) equals
+\(2\binom{2k+2}{k+1}/4^{k+1}\). The binomial series gives
+\begin{equation}
+ B_1=\frac{2c_0}{v}\big((1-v)^{-1/2}-1\big),\quad
+ \frac{B_1-c_0}{v}>\frac{c_0}{1-Q},\qquad
+ B_1(1+2/25)<3 .
+ \label{eq:11}
+\end{equation}
+For example \(.351<c_0<.352\) and
+\(4.59<(1-v)^{-1/2}<4.60\), checked by integer powers.
+
+For \(0\le t\le\sqrt Q\), the function
+\(F(t)+p d_j\sqrt Q\,B_{j+1}t\) is concave and its derivative at
+\(\sqrt Q\) is nonnegative, by
+\(d_j B_{j+1}=(B_j-c_0)/v\) and~\eqref{eq:11}.
+In fact
+\(F''(t)=-p(1-t^2)^{p/2-2}(1-(p-1)t^2)<0\).
+Thus the maximum of the tilted function is its value \(B_j\) at
+\(\sqrt Q\). Combining this bound with the first inequality
+in~\eqref{eq:9} and \(b_jp d_j/(2j+1)=b_{j+1}\) gives
+\[
+ b_j\int H^{2j}F(r_*)\,d\Gamma
+       \le b_j B_j M_j-b_{j+1}B_{j+1}M_{j+1}.
+\]
+Summing from \(1\) to any finite index leaves a nonpositive last
+term. The total contribution is at most \((p/2)B_1 M_1\), bounded by
+\((p/2)A_*\) by~\eqref{eq:11}. Adding the constant term proves~\eqref{eq:8}.
+\end{proof}
+
+\subsection{A centered vector under a change of measure}\label{sec:4.2}
+
+\begin{lemma}\label{lem:3}
+Let \(Z\colon S^{n-1}\to\mathbb R^n\) be even, \(C^1\), with
+\(\int Z\,ds=0\), and suppose the degree-one homogeneous extension
+\(H(x)=|x|Z(x/|x|)\) is \(L\)-Lipschitz. If \(\rho\) is a continuous
+positive probability density on the sphere, then for
+\(c_1=1.17\), \(z=5/3\),
+\begin{equation}
+ (n-c_1)\int \rho |Z|^2 ds
+   \le c_1\int\rho |d_s Z|^2 ds + 2z L^2\mathcal D .
+ \label{eq:12}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take a continuous density \(\varrho\) relative to
+\(\Gamma\) on all of Euclidean space, bounded above and below by
+positive constants. Write \(S\) for the Brenier map from \(\Gamma\) to
+\(\varrho\Gamma\). Use the Gaussian case of
+Cordero-Erausquin \cite[\S2, pp.~489--490, formula~(2.2)]{CE}.
+The map is locally \(W^{1,1}\), with positive definite symmetric
+derivative almost everywhere and
+\begin{equation}
+ \int \varrho\log\varrho\,d\Gamma
+  = D_1+D_2,\quad D_1=\tfrac12\int |S-x|^2d\Gamma,\quad
+ D_2=\int\tr (DS-I-\log DS)d\Gamma .
+ \label{eq:13}
+\end{equation}
+The hypotheses of the identity hold since the two Lebesgue densities
+are continuous and strictly positive everywhere, with Gaussian tails.
+The linear growth of \(t-1-\log t\) at infinity gives Gaussian
+integrability of \(DS\). Set
+\[
+ M_0=\int |H|^2 d\Gamma,\quad M=\int |H|^2\varrho d\Gamma,
+ \quad B=\int |DH|^2\varrho d\Gamma.
+\]
+The squared difference and integration by parts give
+\[
+ \tfrac12(M+M_0)-L^2D_1
+ \le \int H(x)\cdot H(S(x))\,d\Gamma
+ =\int\langle W_H(x),DH(S(x)) DS(x)\rangle\,d\Gamma .
+\]
+Here \(H\circ S\) is locally \(W^{1,1}\) with Gaussian integrable
+derivative and belongs to Gaussian \(L^2\). The chain rule applies
+since \(S\) misses zero almost everywhere. Cutoff and local smoothing
+justify testing against this function, since \(W_H\) is bounded.
+
+Truncate the eigenvalues of \(DS\) from above at \(u=1.529\).
+The truncated term is at most \(u\sqrt{M_0 B/2}\) by the even
+spectral estimate. For the positive excess use
+\[
+ (t-u)_+\le z(t-1-\log t)\quad(t>0).
+\]
+Indeed the maximum of \(t-z(t-1-\log t)\) equals
+\(z\log(z/(z-1))<u\). Both operator norms \(\|W_H\|,\|DH\|\)
+are bounded by \(L\), so the excess costs at most \(z L^2 D_2\).
+As \(u^2/2<c_1\), completing the square in \(\sqrt{M_0}\) gives
+\[
+ M\le c_1 B+2L^2(D_1+zD_2)\le c_1B+2z L^2(D_1+D_2).
+\]
+In this estimate \(D_1\) controls displacement and \(D_2\) controls
+the excess of the derivative above the cutoff.
+
+Take \(\varrho(x)=\rho(x/|x|)\), first interpolating to the constant
+one near the origin with a radial cutoff so the density is continuous.
+Mass on each centered sphere and uniform positive bounds are preserved.
+Pass to the limit in the last estimate by dominated convergence.
+Now \(M=n\int\rho |Z|^2 ds\), and radial and tangential derivatives
+give \(B=M/n+\int\rho |d_s Z|^2ds\). Rearranging proves~\eqref{eq:12}.
+\end{proof}
+
+\section{Comparing a whole fiber at intermediate curvature}\label{sec:5}
+
+The two sphere inequalities require an odd height function and an
+even centered vector. We obtain both from the same radial comparison.
+The model curvature is the midpoint of the interval in~\eqref{eq:7},
+so the error tensor is bounded in both directions by half its width.
+We keep the units of~\eqref{eq:6}--\eqref{eq:7} throughout the calculation.
+Fix any \(p\) in the closed convex hull of the image feet. This is a
+compact convex subset of the Hadamard cover. With notation as in~\eqref{eq:6}
+take
+\[
+ h=.252,\qquad c=\sqrt{1+h},\qquad R=c^2R_0+\mathcal S.
+\]
+The sectional values of \(\mathcal S\) have absolute value at most
+\(h\) everywhere on the radial segments. Thus
+\begin{equation}
+ |\mathcal S(a,b)b|\le h|a||b|^2,\qquad
+ |\mathcal S(a,b)d|\le (4h/3)|a||b||d|.
+ \label{eq:14}
+\end{equation}
+The Jacobi operator is symmetric, giving the first bound. For the
+second, polarizing in the repeated unit inputs gives the bound
+\(2h\) for the sum with those inputs interchanged, by the parallelogram
+identity. Hence the three cyclic values for unit arguments have
+pairwise differences of norm at most \(2h\). Their sum is zero by
+Bianchi.
+
+Use a comparison space of curvature \(-c^2\), identifying its tangent
+space at \(o\) with \(T_p\). Use a bar on its parallel transports and
+Jacobi fields. For local formulas below radial frames are understood.
+Put \(E=P^{-1}d\exp_p(Y)\) and
+\(\Omega_Y(Z)a=P^{-1}\nabla_Z(Pa)\), where a constant initial vector
+\(a\) is transported along the radial geodesics as \(Y\) varies by
+\(Z\). The same initial displacement defines \(\bar E,\bar\Omega\).
+
+\subsection{Diagonal and operator norm estimates}\label{sec:5.1}
+
+For a final foot variation \(d\in T_p\) set \(Z=E^{-1}d\).
+Let \(J,\bar J\) on \([0,r]\) have initial value zero and common
+initial derivative \(Z/r\), so \(J(r)=d\). The radial components agree.
+Define, with removable singularities filled in at zero,
+\begin{equation}
+ \begin{aligned}
+  a_0&=\tanh(r/2),& a_c&=\tanh(cr/2)/c,\\
+  F&=\tfrac h3 a_0+\frac{\cosh(cr)-\cosh r}{\sinh r},
+   &G&=c\left(\frac{\sinh(cr)}{c\sinh r}-1\right),\\
+  H_0&=F-\tfrac h3 a_c .
+ \end{aligned}
+ \label{eq:15}
+\end{equation}
+For the linear map \(D_0' d=(\Omega_Y-\bar\Omega_Y)(E^{-1}d)u\)
+we claim
+\begin{equation}
+ \|D_0'\|\le F,\qquad
+ |\langle D_0'e,e\rangle|\le H_0\quad (|e|=1),\qquad
+ c|(E-\bar E)E^{-1}d|\le G|d|.
+ \label{eq:16}
+\end{equation}
+The logarithm of a determinant starts with a trace. The smaller
+constant \(H_0\) will control this term, while \(F\) will suffice for
+the higher powers.
+
+Write \(g_b(t)=\sinh(bt)/\sinh(br)\). By comparison
+\(|J_\perp(t)|\le g_1(t)|d_\perp|\), where perpendicular means
+perpendicular to \(N\). Indeed the norm of the transverse Jacobi
+field satisfies \(|J_\perp|''\ge |J_\perp|\) off its initial zero when
+nontrivial. The transverse inverse of \(E\) has norm at most
+\(r/\sinh r\) by the same comparison, and the radial action is the
+identity.
+
+\emph{Comparison at fixed initial derivative.}
+The difference \(J-\bar J\) solves the constant coefficient equation
+with left side \(\partial_t^2-c^2\) on transverse components, zero
+initial data and forcing \(\mathcal S_t(N,J)N\). Its norm is at most
+\[
+ |d_\perp|\,h\int_0^t \frac{\sinh(c(t-s))}{c}g_1(s)\,ds
+ = |d_\perp|\,\frac{\sinh(ct)/c-\sinh t}{\sinh r}.
+\]
+At \(r\) this gives the third estimate. Commuting radial and
+variation derivatives gives
+\(\Omega_Y(Z)u=\int_0^r R_t(N,J(t))u\,dt\).
+Subtracting the comparison formula, the contribution of
+\(c^2 R_0(N,J-\bar J)u\) is bounded in norm by
+\[
+ |d_\perp|\left(\frac{\cosh(cr)-\cosh r}{\sinh r}-h a_0\right).
+\]
+The \(\mathcal S\) contribution is bounded by
+\((4h/3) a_0 |d_\perp|\), proving the first estimate.
+
+\emph{Comparison at fixed terminal value.}
+For the diagonal put \(d=e\). In the term containing \(\mathcal S\)
+we may compare \(J\) with a second model field, prescribed at \(r\)
+instead of by its initial derivative. Then
+\[
+ |J_\perp(t)-g_c(t)e_\perp|\le (g_1(t)-g_c(t))|e_\perp| .
+\]
+In fact the difference has zero values at both ends. Apply the
+positive Dirichlet inverse of \(-\partial_t^2+c^2\) to the bound
+\(h g_1 |e_\perp|\) for the forcing. The scalar solution is exactly
+the right side. As \(\mathcal S(N,e_\perp)=\mathcal S(N,e)\), the
+diagonal contraction of its main part against \(u,e\) costs at most
+\(h g_c(t)\) by skew symmetry in the last pair and the first bound
+of~\eqref{eq:14}. The remainder costs at most \((4h/3)(g_1-g_c)\). Since
+\(\int_0^r g_c=a_c\), this saves \(h a_c/3\) in the diagonal entry,
+proving~\eqref{eq:16}.
+
+\subsection{The angular parameter and its Jacobian}\label{sec:5.2}
+
+Use Minkowski space with signature \((-+\dots+)\).
+Realize the comparison space as the hyperboloid of radius \(1/c\).
+Its unit radial position vector is
+\(\widehat y=c\exp_o Y=(\cosh(cr),N\sinh(cr))\), of squared norm
+\(-1\). The transported vector \(W=\bar P u\) has squared norm one
+and time coordinate \(\sinh(cr)\langle N,u\rangle\). Let \(s\)
+be the direction of its spatial component.
+
+For a variation \(dv\) at fixed \(x\) write \(k=P^{-1}C\,dv\),
+and identify tensors at \(y\) with tensors at \(p\) by \(P\).
+The foot variation in these coordinates is \(d=Tk\), hence
+\(d_vY(dv)=E^{-1}Tk\). Differentiating first in the hyperboloid
+and then in the ambient space gives
+\begin{equation}
+ dW=\bar P(I+L_0)k+\alpha(k)\widehat y,\quad
+ L_0 k=-D_0'Tk,\qquad
+ \alpha(k)=c\langle u,(\bar E-E)E^{-1}Tk\rangle .
+ \label{eq:17}
+\end{equation}
+Indeed differentiating \(P^{-1}w\) subtracts the true radial connection,
+and transport in the model adds the model connection. The ambient
+normal component is \(c\langle u,\bar E E^{-1}Tk\rangle\),
+where \(\langle u,Tk\rangle=0\) by contact. The connection difference
+is skew on transported vectors, so \(L_0 k\perp u\).
+
+Use the scalar quantities
+\[
+ \begin{aligned}
+  e&=G/(1-F), & b&=\cosh(cr), & d_1&=\sinh(cr),\\
+  w_0&=d_1\min\{1,(2-\cosh r)/\sinh r\},&
+  L_r&=\frac{\sqrt{1+w_0^2}}{(1-F)\sqrt{1-e^2}} .
+ \end{aligned}
+\]
+By~\eqref{eq:6}, \(|W^0|\le w_0\). The scalar estimates proved in Section~\ref{sec:6}
+give \(F<.221\), \(e<.097\). Thus \(I+L_0\) is invertible,
+\(\ell=\alpha(I+L_0)^{-1}\) satisfies
+\(|\ell|\le e\|T\|\), and~\eqref{eq:17} has positive definite Lorentz Gram
+matrix. Indeed this matrix is
+\((I+L_0)^*(I-\ell^*\ell)(I+L_0)\).
+Its area factor with respect to \(k\) is
+\[
+   j=|\det(I+L_0)|\sqrt{1-|\ell|^2}.
+\]
+We have \(\|L_0\|\le F\) and \(|L_0|\le F|T|\). Diagonalize the
+symmetric operator \(T\) on \(u^\perp\) to use~\eqref{eq:16} in the linear
+term. This gives \(|\tr L_0|\le H_0\sqrt m\,|T|\).
+For \(i\ge2\), \(|\tr L_0^i|\le |L_0|^2\|L_0\|^{i-2}\)
+by matrix Cauchy--Schwarz, without any symmetry assumption on \(L_0\).
+The trace series for the logarithm and \(\|T\|\le1\) give
+\begin{equation}
+ -\log j\le H_0\sqrt m\,|T|+
+  \left(\frac{F^2}{2}+\frac{F^3}{3(1-F)}+\frac{e^2}{2(1-e^2)}\right)|T|^2
+ \le H_0\sqrt m\,|T|+.034|T|^2.
+ \label{eq:18}
+\end{equation}
+Here the terms starting with the cubic term are bounded by a
+geometric series, and the normal factor contributes at most
+\( |\ell|^2/(2(1-|\ell|^2))\). These estimates allow the slope to be
+concentrated in a single eigendirection.
+
+Writing \(W=(f,s)/\sqrt{1-f^2}\), the induced metric on its quadric
+is \((1-f^2)^{-1}g_S-(1-f^2)^{-2}df^2\). Its pullback is bounded
+above by \((1+w_0^2)|ds|^2\), and~\eqref{eq:17} bounds it below by
+\((1-e^2)(1-F)^2|k|^2\). Consequently
+\begin{equation}
+   |k|\le L_r |ds|.
+ \label{eq:19}
+\end{equation}
+The direction map \(v\mapsto s\) is a local diffeomorphism. By
+compactness, connectedness and simple connectivity of \(S^m\) for
+\(m\ge2\), it is a global diffeomorphism. The flip implies that \(f\)
+is odd and \(Y(s)\) is even. The metric determinant gives
+the area density of Lemma~\ref{lem:2}, since
+\[
+ (1-f^2)^{-m/2}\sqrt{1-\frac{|\nabla_S f|^2}{1-f^2}}
+    =(1-f^2)^{-n/2}\sqrt{1-|Z_*|^2}=J_0 .
+\]
+The future unit normal in the quadric can be expressed in either
+coordinate system as
+\[
+ \frac{(1,Z_*)}{\sqrt{1-|Z_*|^2}}
+   =\frac{\widehat y+\bar P\ell^\sharp}{\sqrt{1-|\ell|^2}},
+ \qquad Z_*= f s+\nabla_S f .
+\]
+Both follow by orthogonality to \(W\) and its derivatives. The boost of
+\(a=a_N N+a_\perp\) is \((d_1 a_N,b a_N N+a_\perp)\), so
+\begin{equation}
+ |Z_*|^2\le 1-\frac{1-e^2}{(b+d_1 e)^2},\qquad
+ |Z_*-\tanh(cr)N|\le E_r:=\frac e{b-d_1 e}.
+ \label{eq:20}
+\end{equation}
+For the second bound the numerator of the difference is the transverse
+component of \(\ell^\sharp\) plus its radial component divided by \(b\).
+
+\subsection{Choice of center}\label{sec:5.3}
+
+Set \(z_r=\sin(3r/4)\), \(Z=z_r N\), using zero at \(r=0\).
+Choose \(p\) so that \(\int Z\,ds=0\). For every candidate \(p\)
+in the hull, pull the positive measure \((z_r/r)ds\) back to the
+original sphere, with limiting weight \(3/4\) at \(r=0\). Map \(p\) to the unique
+minimizer of the integral of squared distance to the feet with these
+weights. Strict convexity on the Hadamard cover and projection onto
+the hull give uniqueness and membership in the hull. Continuity follows
+from compactness and continuous dependence of the pulled-back density
+on \(p\), by~\eqref{eq:17}--\eqref{eq:19} in local frames. Compose this map with nearest
+point projection onto the hull from a closed ball containing it. This
+ball is homeomorphic to a closed Euclidean ball. Brouwer gives a fixed
+point, necessarily in the hull. The first variation of the minimum
+with weights held fixed gives the desired centering.
+
+In the output space let \(\Pi_N,\Pi_\perp\) denote the radial and
+transverse orthogonal projections. The foot-to-\(Z\) derivative has
+radial stretch \(z'_r\) and transverse norm at most \(z_r/\sinh r\)
+by the bound on \(E^{-1}\). Put
+\[
+   L=1.095,\qquad A_0=.209 .
+\]
+Using Section~\ref{sec:6} with~\eqref{eq:19} and \(\|T\|\le1\), we obtain
+\begin{equation}
+ \begin{aligned}
+ |d_sZ|&\le L_r\max\{z'_r,z_r/\sinh r\}|T|\le L |T|,\\
+ ZZ^*+d_sZ(d_sZ)^*
+   &\le \big(z_r^2+(L_r z'_r)^2\big)\Pi_N+
+   (L_r z_r/\sinh r)^2\Pi_\perp\le L^2 I .
+ \end{aligned}
+ \label{eq:21}
+\end{equation}
+The first line uses the Hilbert--Schmidt norm on \(T\) and the operator
+norm on the inverse change from \(ds\) to \(k\). The second line bounds
+the squared operator norm of the homogeneous extension's derivative.
+It implies global Lipschitz continuity with constant \(L\), also across
+the origin by integrating on line segments.
+
+Finally,~\eqref{eq:20} and Section~\ref{sec:6} imply
+\[
+  |Z_*|^2\le Q,\quad |Z_*-1.216 Z|\le |Z_*|/5,\quad
+  H_0\le A_0|Z|.
+\]
+Centering now gives the mean condition of Lemma~\ref{lem:2} by Cauchy--Schwarz.
+This choice of a single center meets both Gaussian hypotheses.
+
+\section{The scalar bounds}\label{sec:6}
+
+This section gives a finite rational certificate. The accompanying
+\texttt{verify.py} implements it using the Python standard library.
+All constants below refer to the definitions~\eqref{eq:15},~\eqref{eq:19}--\eqref{eq:21} and
+\(c^2=1+h=1.252\). For \(0\le r\le D_0\) the bounds are
+\begin{equation}
+\begin{gathered}
+  F<.221,\qquad e<.097,\qquad H_0\le .209 z_r,\\
+  1-\frac{1-e^2}{(b+d_1e)^2}<.843,\\
+  z_r^2+(L_r z'_r)^2<1.095^2,\qquad (L_r z_r/\sinh r)^2<1.095^2,\\
+  |\tanh(cr)-1.216 z_r|+E_r\le(\tanh(cr)-E_r)/5.
+\end{gathered}
+ \label{eq:22}
+\end{equation}
+In particular the last bound and~\eqref{eq:20} imply the relative estimate
+used in Section~\ref{sec:5}. The logarithmic remainder in~\eqref{eq:18} at \(F=.221\),
+\(e=.097\) is less than \(.034\).
+
+We give the details of the interval computation.
+The bound \(D_0<1.317\) follows already from the terms through degree
+12 of \(\cosh(1.317)\). Form the 1317 closed cells of length \(.001\)
+in \([0,1.317]\) and check each intersection with \([0,D_0]\).
+Use the positive increasing functions
+\[
+ S(r)=\sinh(r)/r,\quad C(r)=\cosh r,\quad
+ P(r)=\frac{C(cr)-C(r)}{r^2},\quad
+ V(r)=\frac{S(cr)-S(r)}{r^2}.
+\]
+Their series in \(r^2\) have nonnegative coefficients. On each cell
+use the high and low endpoints according to monotonicity. In particular
+\[
+ \frac F r=\frac{h S(r)}{3(C(r)+1)}+\frac{P(r)}{S(r)},\quad
+ \frac G r=\frac{c r V(r)}{S(r)},\quad
+ \frac{H_0}r=\frac F r-\frac{h S(cr)}{3(C(cr)+1)} .
+\]
+Bound \(w_0\) from above by the smaller of the upper bounds on
+\(d_1\) and \(c S(cr)(2-C(r))/S(r)\). On the last cell \(C(r_{\rm low})<2\) still holds at the left endpoint.
+For the trace and the centering inequalities divide by \(r\) using
+\(z_r/r=(3/4)\sinc(3r/4)\),
+\(\tanh(cr)/r=c S(cr)/C(cr)\), and
+\(E_r/r=(G/r)/((1-F)(b-d_1e))\).
+Both sinc and cosine are positive decreasing here. These recipes
+avoid interval division by zero. For the absolute difference in~\eqref{eq:22}
+take the greater of the two endpoint-enclosed signed differences.
+
+For precision, enclose \(c\) by consecutive multiples of \(10^{-14}\)
+using integer square root. Evaluate \(S,C\), sinc and cosine at endpoint
+arguments by the first 12 terms in the squared argument, bounding
+the remaining absolute sum by twice the first omitted unsigned term.
+The squared arguments are at most three, so consecutive absolute
+ratios in the tail are below \(1/2\). For \(P\) sum
+\(\sum_{j=1}^{11}((1+h)^j-1)r^{2j-2}/(2j)!\) and use upper tail
+\(2(1+h)^{12}r^{22}/24!\). For \(V\) only the upper endpoint value
+is needed, with positive radius, so one may subtract the corresponding
+bounds for \(S\). Round function bounds outwards to multiples of
+\(10^{-14}\) and use rational operations thereafter. The check
+\(b-d_1 e>0\) precedes division. The function \texttt{radial\_cells}
+checks the inequalities on the entire cells, including continuity
+at zero. There is no interpolation assumption between test points.
+
+\section{Absorption and descent to the base}\label{sec:7}
+
+Fix the center of Section~\ref{sec:5}. Write \(dv\) for the source sphere
+measure, let \(\rho ds\) be its image under \(v\mapsto s\), and let
+\(E_T=\int|T|^2dv\). The density is continuous and positive.
+From~\eqref{eq:17}, the Lorentz area as a function of the original direction
+is \(j|\det C|dv\), whereas the same area in the angular chart is
+\(J_0\,ds\). The two round spheres have the same area.
+Since \(v\mapsto s\) pushes \(dv\) to \(\rho\,ds\), comparison of
+the densities gives
+\[
+       j|\det C|\rho=J_0,\qquad |\det C|=J_0/(j\rho).
+\]
+Apply Jensen to \(J_0^p/\rho\) under \(\rho ds\), using~\eqref{eq:8}. With
+\(\epsilon=1-1/p=13/113\), this gives
+\[
+ p\int\log J_0\,dv\le\mathcal D,
+ \qquad \int\log(J_0/\rho)\,dv\le-\epsilon\mathcal D .
+\]
+By~\eqref{eq:12} and~\eqref{eq:21},
+\[
+ m\int |Z|^2dv
+    \le \frac{m}{m+1-c_1} L^2(c_1 E_T+2z\mathcal D)
+    \le \frac{2 L^2}{3-c_1}(c_1 E_T+2z\mathcal D).
+\]
+Here \(m\ge2\), and \(c_1=1.17>1\), so the last ratio is largest at
+\(m=2\). Use~\eqref{eq:18} and Cauchy--Schwarz. For \(E_T>0\), putting
+\(t=\sqrt{c_1+2z\mathcal D/E_T}\), we obtain
+\begin{equation}
+\begin{aligned}
+ \frac{\int\log|\det C|\,dv}{E_T}
+ &\le .034 + A_0 L\sqrt{\frac{2}{3-c_1}}\,t
+   -\epsilon\frac{t^2-c_1}{2z}\\
+ &\le .034 + \frac{\epsilon c_1}{2z}
+   +(A_0 L)^2\frac{2}{3-c_1}\frac{2z}{4\epsilon}
+   = \frac{3505530569681}{7168720000000}<\frac{49}{100}.
+\end{aligned}
+ \label{eq:23}
+\end{equation}
+If \(E_T=0\),~\eqref{eq:18} and the entropy estimate give a nonpositive
+average. In both cases~\eqref{eq:7} implies the invariant full-fiber bound
+\begin{equation}
+   \int_{S_x}\log|\det C|\,dv\le .49\int_{S_x}K\,dv .
+ \label{eq:24}
+\end{equation}
+All auxiliary choices have disappeared. In particular no regularity or
+measurability of selected scales or centers as \(x\) varies is needed.
+The measure \(\mu_1\) disintegrates into uniform spheres over
+normalized Riemannian volume. Combining~\eqref{eq:24} with~\eqref{eq:3} gives
+\[
+   \int K\,d\mu_1\le .98\int K\,d\mu_1 .
+\]
+Continuity, full support and strict negativity imply \(T=0\), hence
+\(B=0\) everywhere.
+
+Connectedness of \(S_x\) now gives \(y_v=F(x)\) independent of \(v\).
+The map \(F\) is \(C^1\) by local sections. Differentiating the
+base projection of the time conjugacy along the orbit of \((x,v)\)
+gives \(dF_x v=w_v\) for every unit vector. Thus \(dF_x\) is an
+isometry. Equivalently, in normal neighborhoods \(F\) intertwines the
+exponential maps by \(dF_x\), also proving smoothness. The local
+isometry is a covering by compactness, with one sheet since the
+equivariant lift induces the prescribed isomorphism. This proves
+the marked isometry assertion for negatively curved pairs.\qed
+
+\section{The global curvature ratio can be arbitrarily large}\label{sec:8}
+
+\subsection{A pointwise test with a slowly varying length}\label{sec:8.1}
+
+One can use any positive function \(\ell\) satisfying
+\[
+ \ell(y)^{-2}\le -\sec_2(\Pi)\le\kappa\,\ell(y)^{-2}
+ \quad(\Pi\subset T_y M_2),\qquad
+ \operatorname{Lip}_{g_2}(\ell)\le d<1/20,\qquad
+ \kappa\le\tfrac32(1-20d)^2 .
+\]
+Indeed choose \(a=(1-10d)/\ell(y)\). On the ball of radius \(10/a\)
+at \(y\) we have \(1-20d\le a\ell\le1\), proving~\eqref{eq:P}. In particular
+\(d=1/200\) permits \(\kappa=6/5\), giving the variable curvature
+corollary. The choice of \(\ell\) in that statement needs no
+differentiability at changes of the extremal plane.
+
+\subsection{Examples at every prescribed global ratio}\label{sec:8.2}
+
+For each \(n\ge3\) and \(A>0\), take a closed real hyperbolic manifold
+\((M,g_0)\) with an embedded ball of sufficiently large radius.
+For existence, start with a closed real hyperbolic manifold in the
+given dimension. Cocompactness and proper discontinuity leave only
+finitely many conjugacy classes of nonidentity elements of translation
+length below any fixed bound. By residual finiteness, a finite-index
+normal subgroup can exclude one representative of each, hence all
+their conjugates. This yields covers of arbitrarily large injectivity
+radius. See Farrell \cite[Theorems~17.2--17.3 and p.~74]{Farrell}.
+On this ball choose a radial smooth function \(u\) equal to \(A\)
+near its center and zero near and outside its boundary, with
+\(0\le u\le A\), \(|du|_0\le .001\), and
+\(\|\nabla_0^2 u\|\le .003\). To do this, multiply a fixed smooth
+cutoff of radius divided by \(R\) by \(A\), with transition in
+\([R,2R]\), and take \(R\) sufficiently large. The tangential Hessian
+there is \(u'\coth r\).
+
+Set \(g=e^{2u}g_0\). The conformal curvature formula for a
+\(g_0\)-orthonormal pair \(X,Y\) gives
+\[
+ -e^{2u}\sec_g(X,Y)=1+\nabla_0^2u(X,X)+\nabla_0^2u(Y,Y)
+       +|du|_0^2-du(X)^2-du(Y)^2 \in [.99,1.01].
+\]
+For the center \(y\) take \(a=.95 e^{-u(y)}\). The function \(e^u\)
+has \(g\)-gradient norm at most \(.001\), whence on
+\(\overline B_g(y,10/a)\) its ratio to \(e^{u(y)}\) lies in
+\([1-.01/.95,1+.01/.95]\). This gives~\eqref{eq:P} since
+\[
+  .99/(1+.01/.95)^2>.95^2,\qquad
+  1.01/(1-.01/.95)^2<1.5\cdot .95^2 .
+\]
+The pointwise test of Section~\ref{sec:8.1} works as well, using the auxiliary
+length \(\ell=e^u/\sqrt{.99}\). On the constant regions the curvature
+magnitudes are \(1\) and \(e^{-2A}\). For a prescribed \(R_*>1\)
+choose \(e^{2A}\ge R_*\) and replace \(u\) by \(tu\), \(0\le t\le1\).
+All the estimates hold throughout this path of targets. By compactness
+of the plane bundle, the ratio \(\max(-\sec)/\min(-\sec)\) varies
+continuously from one to at least \(R_*\). Take a parameter with
+ratio \(R_*\) and normalize the minimum to one by a common change of
+units. In particular one can attain both endpoints of \([-4,-1]\)
+when \(R_*=4\), or any larger prescribed ratio. The additional local
+control in~\eqref{eq:P} still applies. No conformal relation between the
+source in the theorem and any such target is required.
+
+\section{A limitation of a purely angular argument}\label{sec:9}
+
+The following obstruction concerns an isolated image sphere. It shows
+why even subtracting half the curvature energy from the logarithm of the
+angular determinant need not give the correct sign without additional
+hypotheses. Here the target metrics vary. The example does not supply
+a flow conjugacy or a pair with the same marked lengths.
+
+\begin{proposition}
+There are smooth closed negatively curved three-dimensional
+targets and smooth Legendrian embeddings of a round \(S^2\) into their
+unit tangent bundles with the flip symmetry, invertible \(C\), and
+\(-S^{-1}<BC^{-1}<U^{-1}\), for which
+\begin{equation}
+   \int_{S^2}\left(\log|\det C|-\tfrac12 K\right)ds>0.
+ \label{eq:25}
+\end{equation}
+Along a sequence of such embeddings the projected diameters tend to
+zero while \(-100\le\sec\le-1/2\). The curvature tensors of the targets
+have no common modulus of continuity.
+\end{proposition}
+
+We prove the proposition in Sections~\ref{sec:9.1} and~\ref{sec:9.2}.
+The idea is to vary the curvature over distances comparable to the
+diameter of the projected sphere. This gives different weights to
+the directions contributing to the angular determinant and the
+curvature energy.
+
+\subsection{A cylindrical metric}\label{sec:9.1}
+
+Use hyperbolic coordinates about a totally geodesic plane, with
+\(z\) the signed distance to the plane and \((\rho,\theta)\) polar
+coordinates on it. Work inside a fixed embedded hyperbolic ball on
+a closed hyperbolic three-manifold. For \(\varepsilon>0\), set
+\begin{equation}
+ g_\varepsilon=dz^2+\cosh^2 z\,(d\rho^2+G(\rho)^2d\theta^2),
+ \qquad G''=(1+A(\rho/\varepsilon))G,\quad G(0)=0,\ G'(0)=1
+ \label{eq:26}
+\end{equation}
+in its central region. Choose \(A\) smooth even, nonnegative and
+compactly supported in \((-1,1)\), with
+\(A(q)=a_*(1-2q^2)\) for \(q^2\le27/64\), \(0\le A\le a_*\).
+Use a smooth cutoff before \(q^2=1/2\). The parameter \(a_*=80\)
+will suffice. The odd solution \(G\) makes the metric smooth across
+the axis for each \(\varepsilon\). The curvature operator is diagonal
+with sectional curvatures \(-1\) on both planes through the vertical
+coordinate direction in the orthonormal frame and
+\(-1-A(\rho/\varepsilon)/\cosh^2 z\) on its horizontal plane.
+
+Here are details of a closed extension. With \(D(\rho)=G(\rho)-\sinh\rho\),
+take smooth cutoffs \(\chi(z),\chi_1(\rho)\) valued in \([0,1]\),
+equal to one on the unit intervals about zero and zero outside
+the intervals of radius two. Replace the circular radius by
+\[
+ \psi=\cosh z\,[\sinh\rho+\chi(z)\chi_1(\rho)D(\rho)]
+\]
+over the base \(dz^2+\cosh^2z\,d\rho^2\), and leave the hyperbolic
+metric unchanged elsewhere. Choose the initial embedded ball of
+radius greater than five. On \([0,2]\),
+\[
+ D(\rho)=\int_0^\rho\sinh(\rho-t) A(t/\varepsilon)G(t)dt .
+\]
+Uniform comparison gives \(G(t)\le C t\) there for fixed \(a_*\).
+Thus \(D=O(\rho^3), D'=O(\rho^2)\) for \(\rho\le\varepsilon\)
+and \(D=O(\varepsilon^2\rho),D'=O(\varepsilon^2)\) thereafter.
+The sectional curvature on the base is \(-1\) and the remaining
+block of the curvature operator is \(-\operatorname{Hess}\psi/\psi\)
+in the orthonormal base frame. To see the uniform error explicitly,
+put \(H=\sinh\rho+\chi\chi_1 D\). The entries of
+\(\operatorname{Hess}\psi/\psi\) in order \(z,\rho\) are
+\[
+ 1+\frac{2\tanh z\,H_z+H_{zz}}H,\qquad
+ \frac{H_{z\rho}}{\cosh z\,H},\qquad
+ 1+\frac{H_{\rho\rho}-H}{\cosh^2 z\,H}
+   +\frac{\tanh z\, H_z}{H}.
+\]
+These follow directly from the warped metric or its Christoffel
+symbols. As \(D''-D=A G\), the last extra second derivative
+contributes \(\chi\chi_1 A G/(\cosh^2z\,H)\ge0\) plus
+\(O(\varepsilon^2)\). The first correction is \(O(\varepsilon^2)\)
+and the mixed entry \(O(\varepsilon)\), by the two estimates on
+\(D'\). Also \(G/H\) is uniformly bounded. This proves uniform
+negative curvature for small \(\varepsilon\), for instance
+\(-100\le\sec\le-1/2\) when \(a_*=80\). The limiting assertions at
+the axis follow by smoothness. On \(z=0\) the horizontal curvature
+changes from \(-1-a_*\) to \(-1\) over radial distance
+\(\varepsilon\). The horizontal plane is parallel along this radial
+segment, so no common curvature modulus is possible.
+
+\subsection{The angular computation}\label{sec:9.2}
+
+Write \(s=(\sqrt{1-t^2}\,e_\theta,t)\in S^2\), where
+\(e_\theta=(\cos\theta,\sin\theta)\) in the horizontal coordinate
+plane. Use the Cartesian polar coordinates \((X,z)\), with
+\(X=\rho e_\theta\). Define the foot and normal by
+\[
+ y(s)=\varepsilon Y(s),\qquad
+ Y(s)=-2t^3s+3t^2 e_3,\qquad
+ w(s)=\frac{g_\varepsilon(y(s))^{-1}s}
+   {|g_\varepsilon(y(s))^{-1}s|_{g_\varepsilon}} ,
+\]
+where \(s\) in the last formula is a Euclidean covector in the fixed
+chart. Since \(Y=f s+\nabla_S f\) for \(f=t^3\), we have \(s\cdot dY=0\).
+This gives exact contact annihilation. The foot is even and the
+normal odd. The direction of the metric-dual covector recovers
+\(s\) smoothly, so the map is an embedding. The two eigenvalues
+of \(dY\), as a tangential endomorphism in the meridian and parallel
+directions, are
+\[
+   h_1=6t-8t^3,\qquad h_2=-2t^3 .
+\]
+Put \(q^2=4t^6(1-t^2)=|X|^2/\varepsilon^2\le27/64\).
+On this image \(g_\varepsilon=I+O(\varepsilon^2)\) and the first
+coordinate derivatives are \(O(\varepsilon)\), also at the axis by
+the bounds on \(D,D'\) and the polar metric formula. Thus, identifying
+\(w^\perp\) with \(s^\perp\) by near-identity oriented isometries,
+\[
+ C=I+O(\varepsilon^2),\quad
+ B=\varepsilon dY+O(\varepsilon^3),\quad
+ T=\varepsilon dY+O(\varepsilon^3).
+\]
+In fact these two planes coincide as coordinate vector spaces because
+of the choice of covector. Symmetry of \(T\) follows from the
+Legendrian condition. Uniform curvature comparison bounds \(U,S\)
+above by a constant, so~\eqref{eq:2.1} holds for small \(\varepsilon\).
+
+Give the oriented plane bundle \(w^\perp\) the orthogonally projected
+connection. With the sign convention positive on the round sphere,
+its oriented curvature form is
+\[
+ \Omega=(\det C+\sec(w^\perp)\det B)\,d\mathrm{area}_{S^2}.
+\]
+In a positively oriented orthonormal frame the ambient curvature
+term is the sectional curvature times the signed foot Jacobian.
+Projecting removes the normal components of the two frame derivatives,
+adding the determinant of \(\nabla w\) by the Gauss equation. This
+calculation uses no invertibility of \(B\). The Euler form is
+\(\Omega/(2\pi)\). Since \(C\) identifies \(TS^2\) with \(w^\perp\)
+preserving orientation,
+\[
+  \frac{1}{2\pi}\int_{S^2}\Omega=\chi(S^2)=2,
+  \qquad \int_{S^2}\Omega=4\pi.
+\]
+Thus with \(ds=d\mathrm{area}_{S^2}/(4\pi)\) and
+\(\det C=1+O(\varepsilon^2)\),
+\[
+  \int_{S^2}\log|\det C|\,ds
+   =-\int_{S^2}\sec(w^\perp)\det B\,ds+O(\varepsilon^4).
+\]
+
+The extra horizontal curvature enters each sectional curvature
+with weight equal to the squared area of the horizontal projection
+of the corresponding unit bivector. At leading order these weights
+are \(t^2\) for the tangent plane, \(1-t^2\) for the plane spanned by
+the normal and the parallel direction, and zero for the meridian-normal
+plane. The \(O(\varepsilon^2)\) errors in these weights multiply terms
+of order \(\varepsilon^2\).
+Consequently the coefficient of \(\varepsilon^2\) in~\eqref{eq:25} is
+\begin{equation}
+ \begin{aligned}
+ &\mathbb E\,[h_1 h_2-(h_1^2+h_2^2)/2] \\
+ &\qquad+\mathbb E\,[A(q)(t^2 h_1 h_2-(1-t^2)h_2^2/2)]
+ =-\frac{48}{35}+a_*\frac{64}{3315} .
+ \end{aligned}
+ \label{eq:27}
+\end{equation}
+Here \(t\) is uniform on \([-1,1]\). One way to check the second
+coefficient is to put \(u=q^2\), observe that the quantity multiplying
+\(A(q)\) is \(-(tu)'/2\), and integrate by parts. The result is
+\[
+ \tfrac{a_*}{2}\mathbb E[u^2]
+   =8a_*\left(\tfrac1{13}-\tfrac2{15}+\tfrac1{17}\right)
+   =\frac{64a_*}{3315},
+\]
+since \(u(\pm1)=0\). The coefficient becomes positive precisely
+for \(a_*>1989/28\) in this family, and equals \(4016/23205\)
+at \(a_*=80\). The expansions above are uniform on the sphere, so the
+positive quadratic term gives~\eqref{eq:25} for all sufficiently small
+\(\varepsilon>0\).\qed
+
+For comparison, taking \(A=2\) on the same
+range gives angular coefficient \(4/315\) and energy coefficient
+\(872/315\). This recovers the unweighted sign test of
+\cite[Proposition~8.1]{WP}. The variable profile in~\eqref{eq:26} reverses the sign even after
+subtracting half the energy.
+
+\subsection{A second calculation of the angular integral}\label{sec:9.3}
+
+Here is a coordinate check independent of the Euler class calculation.
+Use scaled Cartesian arguments \((X_1,X_2,Z)\) for the metric
+coefficients at \(\varepsilon(X_1,X_2,Z)\) in the original coordinate
+frame. They have expansion \(I+\varepsilon^2 H+O(\varepsilon^4)\),
+where the horizontal block of \(H\) is
+\[
+ Z^2 I_2+B_0(|X|^2)
+ \begin{pmatrix} X_2^2&-X_1X_2\\-X_1X_2&X_1^2\end{pmatrix},
+ \qquad B_0(q)=\frac{1+a_*}3-\frac{a_*q}5 ,
+\]
+and the other entries vanish. Indeed \(G(\varepsilon r)/\varepsilon\)
+solves the scaled equation with coefficient
+\(\varepsilon^2(1+a_*(1-2r^2))\) through the required radii. Its first
+correction to \(r\) is
+\(\varepsilon^2((1+a_*)r^3/6-a_*r^5/10)\). This follows by integrating
+twice. For bounded scaled radii the next iteration has integrand
+\(O(\varepsilon^4 r^3)\), so the remainder is
+\(O(\varepsilon^4 r^5)\) with derivative \(O(\varepsilon^4 r^4)\).
+At zero, division
+by \(r\) in the polar metric is harmless by the same integral equation
+or the odd Taylor expansion.
+
+For a unit eigenvector \(e_i\) of \(dY\), write \(\partial_v H\)
+for the directional derivative in the scaled argument with the vectors
+in the two slots held fixed. The contribution of this column to the
+second-order logarithmic determinant is
+\[
+ \tfrac12\big(H(s,s)-H(e_i,e_i)\big)
+    +h_i\big(\tfrac12\partial_s H(e_i,e_i)-\partial_{e_i}H(s,e_i)\big).
+\]
+In detail, expand \(w=s+\varepsilon^2(H(s,s)s/2-Hs)+O(\varepsilon^4)\).
+The derivative in the \(e_i\) direction, paired with \(e_i\), contributes
+\(H(s,s)/2-H(e_i,e_i)-h_i\partial_{e_i}H(s,e_i)\) at second order.
+The Christoffel term adds \(h_i\partial_s H(e_i,e_i)/2\), and the
+metric in the Gram determinant adds \(H(e_i,e_i)/2\).
+
+Rotate about the axis to put \(s=(b,0,t)\), \(b=\sqrt{1-t^2}\).
+Then \(e_1=(-t,0,b)\), \(e_2=(0,1,0)\),
+\(X_1=h_2 b\), \(X_2=0\), \(Z=3t^2-2t^4\). With \(u=X_1^2\), summing
+the two columns gives the polynomial
+\[
+ \frac{(1-3t^2)Z^2-u B_0(u)}{2}
+ + h_1 Zt(2-t^2)+h_2 Zt+
+ u\left(\frac{2(1+a_*)}{3}-\frac{3a_*u}{5}\right).
+\]
+Its average is \(-4/35+a_*\,3076/69615\). In particular at \(80\)
+this is \(238124/69615\), in agreement with the curvature integral
+before subtracting the energy. The two evaluations are checked as
+affine functions of \(a_*\) in the script.
+
+\subsection{What the obstruction tests}\label{sec:9.4}
+
+A separate orbit test is the pair of hyperbolic shifts by
+\(\log 2,-\log2\) on two perpendicular blocks. These have
+\(C=(5/4)I\), \(T=\operatorname{diag}(3/5,-3/5)\) and
+\(K=18/25=2-|C^{-1}|^2\). They satisfy the trace relation yet
+\(\log|\det C|\ge1-16/25>.49K\). The calculation demonstrates
+why the orbit identity by itself has no descent conclusion.
+
+Equation~\eqref{eq:25} also tests the exponential area criterion of Theorem~B
+in our interval manuscript. For every \(\gamma\le 1/2\), Jensen's inequality gives
+\[
+ \log\int_{S^2}|\det C|e^{-\gamma K}\,ds
+ \ \ge\int_{S^2}(\log|\det C|-\gamma K)\,ds>0 .
+\]
+Thus none of these weights gives a universal upper bound of one on
+isolated spheres with the stated properties. In a genuine
+marked conjugacy all fibers must be related by the same flow and
+endpoint correspondence. The example rules out a curvature-independent
+fiber inequality deduced just from the local Legendrian, parity,
+diameter and slope conditions. It also explains the importance of a
+uniform modulus in small-diameter arguments when the metric varies.
+
+\section{An Anosov source}\label{sec:10}
+
+Here \(M_2\) still satisfies~\eqref{eq:P}. We spell out the extension because
+positivity of each individual source horosphere form, and convexity
+of source distance spheres, would be unjustified for a general
+Anosov source. Only the \emph{sum} of the two forms at opposite endpoints
+enters the sign in Section~\ref{sec:2}.
+
+We use Klingenberg's theorem that a closed Riemannian manifold with
+Anosov geodesic flow has no conjugate points. See Assouline and
+Mazzucchelli \cite[Theorem~A(iii)]{AM} for a proof and a discussion
+of the earlier arguments, and \cite[\S2]{GL}. For the ideal boundary
+construction see Guillarmou, Knieper and Lefeuvre
+\cite[Appendix~B]{GKL}.
+We give the details needed for different marked manifolds, including
+how to make the map bijective. The initial Busemann matching along
+orbits need not have positive instantaneous speed.
+
+\subsection{Rays and horospheres}\label{sec:10.1}
+
+On the simply connected complete source cover, absence of conjugate
+points makes every exponential map a diffeomorphism. Indeed the
+exponential map is a local isometry for the pulled-back metric on the
+whole tangent space. By Gauss's lemma a Cauchy sequence for that metric has
+bounded radial coordinate. It has a convergent subsequence in a
+compact Euclidean ball and hence converges. The complete local
+isometry is a covering of the simply connected source cover.
+All lifted segments therefore minimize. Both manifolds are aspherical.
+Choose a smooth homotopy equivalence realizing the marking and denote
+its lift by \(Q_1\). It is an equivariant quasi-isometry, by lifting
+also a smooth homotopy inverse and using cocompactness. In particular
+the source cover is a proper geodesic Gromov hyperbolic space. Use
+the standard boundary homeomorphism and Morse lemma for quasi-isometries
+of such spaces.
+
+First, vertical vectors meet neither Anosov space nontrivially. If a
+nonzero perpendicular Jacobi field vanishes at zero and decays together
+with its derivative at positive infinity, extend it by zero to negative
+times. Cut it off on \([T,T+1]\) with uniformly bounded cutoff derivatives.
+Its index form tends to zero by integration by parts and decay. Its
+index pairing with a fixed compactly supported field \(V\) equals
+\(-\langle J'(0),V(0)\rangle\) for large \(T\). Choosing \(V(0)=J'(0)\)
+contradicts Cauchy--Schwarz for the nonnegative index form on a sufficiently
+large finite interval. Use time reversal for the other space.
+Consequently both spaces are graphs on the perpendicular space, with
+uniform transversality by compactness.
+
+The derivative of the endpoint at time \(T\) with respect to the
+initial unit direction has conorm at least \(c_2 e^{c_3 T}\) for all
+sufficiently large \(T\), with fixed positive constants. Indeed the
+unstable projection of a vertical vector is uniformly bounded below
+in norm by a multiple of its norm by transversality to the stable
+space. Its horizontal component after the flow grows exponentially
+by transversality of the unstable space to the vertical, whereas the
+stable part decays. It follows from Gauss's lemma that the direction
+map from a base point to a distant point at distance \(T\) has derivative
+bounded by \(c_2^{-1}e^{-c_3T}\) in the distant variable. Two rays from
+the same foot to the same endpoint stay a bounded distance apart at
+equal times. The joining segment between their points at time
+\(T\) has bounded length and stays at distance at least \(T-O(1)\)
+from the common foot. Integration of the inverse estimate along
+that segment shows that the two initial directions coincide. Every endpoint is reached from every foot by properness and
+hyperbolicity. The direction depends continuously on the foot and the
+endpoint, by compactness of directions on compact sets, convergence
+of segments and uniqueness of the ray.
+
+The Busemann functions are twice continuously differentiable in the
+foot. To see this, take distance functions to points tending to a
+fixed endpoint, subtracting their values at a fixed origin. Their
+gradients converge locally uniformly by the preceding uniqueness.
+Their Hessians on transverse vectors are the negatives of the graph
+operators of the fields resulting from varying the initial foot
+with the far endpoint fixed. These planes are the backward transports
+of the vertical at the far endpoint, converging uniformly to the
+stable graph as the distance tends to infinity, by transversality to
+the unstable space and Anosov contraction. The radial and mixed Hessian
+entries vanish. This gives local uniform convergence through second
+derivatives and independence of the chosen sequence. The graphs of
+the directions toward an endpoint over one horosphere are tangent to
+the stable space. Joining two feet in that horosphere by a finite
+\(C^1\) path and contracting its lift gives strong asymptoticity.
+The horosphere is connected since the complete unit gradient flow
+splits the cover as its product with the real line.
+
+\subsection{Lines and their transverse forms}\label{sec:10.2}
+
+For distinct ideal endpoints \(\xi,\eta\), let \(b_+,b_-\) be their
+source Busemann functions increasing away from the endpoints, normalized
+to vanish at a common origin. On \(\{b_+=0\}\), the function \(b_-\)
+is proper and tends to positive infinity at infinity. Indeed a
+sequence escaping on that horosphere converges to \(\xi\). For a
+subsequence converging to any other boundary point the products
+with \(\xi\) at the origin are bounded by hyperbolicity, which would
+give \(b_+\to+\infty\) by the distance formula for the product.
+The same argument with \(\eta\ne\xi\) gives the assertion for \(b_-\).
+
+At a critical point the two unit gradients must be opposite by
+uniqueness of the endpoints of a given ray. This gives a connecting
+geodesic. The sum \(b_++b_-\) attains a global minimum on that
+geodesic, by the triangle inequality with distant points on its
+two halves. Its transverse Hessian is \(S_1+U_1\), the sum of
+the transverse horosphere Hessians at the two ends. This sum is
+nonnegative, and its kernel is zero since the stable and unstable
+graphs are transverse. In particular it is positive definite, and
+it equals the restricted Hessian of \(b_-\) on the horosphere at
+the critical point. Hence every critical point is a nondegenerate
+minimum. There is just one. In detail, the negative gradient flow
+of the restriction stays in compact sublevels. Its limit set is
+connected and contained in the critical set by strict decrease away
+from critical points. There are finitely many such points in any
+compact sublevel, so each trajectory tends to a minimum. The open
+attraction basins partition a connected manifold. Thus every
+ordered pair determines a unique line, and \(S_1+U_1>0\) at every
+source vector. This proves exactly the sign required by~\eqref{eq:2.1}.
+
+\subsection{The time coordinate}\label{sec:10.3}
+
+For a lifted source vector \(v\) at \(x\), use its two endpoints
+mapped by \(Q_1\) to specify the oriented target line. Denote by
+\(\Psi(v)\) its unit tangent at the unique point \(y\) where
+\(\beta^2_\xi(Q_1 x,y)=0\), for forward target endpoint \(\xi\).
+This gives a continuous equivariant map. Its time offset along the
+source flow is
+\[
+  \tau(v,t)=\beta^2_\xi(Q_1 x,Q_1\pi g_1^t v).
+\]
+The velocity \(\partial_t\tau(v,0)\) is H\"older. Here are details to
+justify this input to Liv\v{s}ic. The velocity pairs the direction to
+\(\xi\) at \(Q_1 x\) with \(dQ_1 v\). Two nearby lifted initial vectors
+at distance \(d\) have forward trajectories staying boundedly close
+for time \(T=\alpha\log(1/d)\) for a fixed sufficiently small
+\(\alpha>0\), by a uniform upper derivative bound. Their images by
+\(Q_1\) are uniform quasi-geodesics, so the rays to their two target
+endpoints from a common nearby target foot pass within bounded distance
+of the two images at time \(T\) by the Morse lemma. Those points have
+distance at least \(c_4T-C_4\) from the foot, with \(c_4>0\).
+The initial directions therefore differ by \(O(e^{-c_5T})\) for
+some \(c_5>0\) by negative curvature comparison on the target.
+Changing the common foot to the actual foot costs \(O(d)\) by the
+uniform target horosphere Hessian bound. This proves the claimed
+H\"older estimate.
+
+On each closed source orbit the offset around one period is the
+translation length of the marked deck transformation in the target.
+Indeed it preserves the ordered line, and the Busemann cocycle
+evaluated from a point to its translate is independent of that point.
+The periodic classes used here are unambiguous, since they have
+minimizing representatives and their lifted axes are unique.
+The source flow is transitive by the Anosov spectral decomposition
+on a connected compact volume-preserving flow with full nonwandering
+set. Equality of marked periods and Liv\v{s}ic's theorem
+\cite{Liv}, applied to \(1-\partial_t\tau(v,0)\), give a continuous
+deck-invariant \(h\) with
+\(t-\tau(v,t)=h(g_1^t v)-h(v)\).
+Then \(\Phi(v)=g_2^{h(v)}\Psi(v)\) intertwines the flows with unit
+speed, since
+\[
+ h(g_1^t v)+\tau(v,t)=h(v)+t.
+\]
+On the covers it is bijective by the boundary correspondence,
+uniqueness of oriented lines and the unit-speed parametrization of each
+line. It descends to a continuous bijection on compact bundles, hence
+a homeomorphism.
+
+This supplies the input to Lemma~\ref{lem:1}. All uses of the source in~\eqref{eq:4}
+are valid by the horosphere description and the minimizing property,
+including nonnegativity of the source product. All curvature comparisons
+thereafter are on the target. This proves the marked isometry
+assertion for Anosov sources.\qed
+
+\subsection{Starting with a specified time conjugacy}\label{sec:10.4}
+
+In dimension \(n\ge3\), projection identifies the fundamental group
+of each unit tangent bundle with that of the base, since the sphere
+fiber is simply connected. Hence a given time conjugacy induces a
+marking. Periodic orbits give equal marked lengths, including iterates,
+by uniqueness of axes. The given conjugacy lifts equivariantly to
+the unit tangent bundles of the universal covers. It intertwines the
+lifted flows by path lifting. Its projected foot stays within bounded
+distance of \(Q_1 x\) for every vector at \(x\), by equivariance and
+compactness. Thus it respects the corresponding ordered endpoints,
+by following the lifted orbits in both time directions. Starting with
+this map in Lemma~\ref{lem:1}, the constant flip normalization and the proof of
+Section~\ref{sec:7} identify the normalized map with \(dF\). Undoing the
+translation proves the time conjugacy statement.\qed
+
+\section*{Scope of verification}
+\addcontentsline{toc}{section}{Scope of verification}
+The companion script \texttt{verify.py} certifies finite inequalities
+using rational arithmetic. These include the scalar bounds for the
+local scales, the tail in~\eqref{eq:5}, the localization radius, the
+parameters in~\eqref{eq:11} and Lemma~\ref{lem:3}, the interval
+bounds in~\eqref{eq:22} and the final coefficient in~\eqref{eq:23}.
+The interval calculation covers the full radius range by 1317 closed
+cells with explicit series remainders.
+
+The script evaluates polynomial integrals for the constant and varying
+profiles in Section~\ref{sec:9}. It checks the affine coefficient
+in~\eqref{eq:27}, its zero and the agreement of the two calculations
+of the angular integral. Its noncommuting symplectic matrices,
+opposite shifts and Lorentzian Gram matrices are individual examples.
+The geometric comparisons, regularity arguments, moment recurrence
+at all orders, use of the transport identity, changes of measure,
+asymptotic remainders and descent to the base are proved analytically.
+There is no formal verification.
+
+\section*{Author contributions and use of AI}
+\addcontentsline{toc}{section}{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\small\raggedright
+\interlinepenalty=10000
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{1pt}
+\bibitem{AM}
+R. Assouline and M. Mazzucchelli, Klingenberg's theorem on Anosov
+geodesic flows, preprint (2026). \arxiv{2608.09668}.
+
+\bibitem{BCG}
+G. Besson, G. Courtois and S. Gallot,
+Entropies et rigidit\'es des espaces localement sym\'etriques de courbure
+strictement n\'egative, \emph{Geom. Funct. Anal.} \textbf{5} (1995),
+no.~5, 731--799. \doi{10.1007/BF01897050}.
+
+\bibitem{Biswas}
+K. Biswas, Circumcenter extension of Moebius maps to \(\mathrm{CAT}(-1)\)
+spaces, \emph{Ann. Inst. Fourier (Grenoble)} \textbf{74} (2024),
+no.~1, 235--255. \doi{10.5802/aif.3582}.
+
+\bibitem{BisComp}
+K. Biswas, Moebius rigidity for compact deformations of negatively
+curved manifolds, preprint (2018). \arxiv{1812.04888}.
+
+\bibitem{BK}
+K. Burns and A. Katok, Manifolds with non-positive curvature,
+\emph{Ergodic Theory Dynam. Systems} \textbf{5} (1985), no.~2, 307--317.
+\doi{10.1017/S0143385700002935}.
+
+\bibitem{Butt}
+K. Butt, Quantitative marked length spectrum rigidity,
+\emph{Geom. Topol.} \textbf{29} (2025), no.~8, 3995--4054.
+\doi{10.2140/gt.2025.29.3995}.
+
+\bibitem{CE}
+D. Cordero-Erausquin, Transport inequalities for log-concave measures,
+quantitative forms, and applications, \emph{Canad. J. Math.}
+\textbf{69} (2017), no.~3, 481--501. \doi{10.4153/CJM-2016-046-3}.
+
+\bibitem{CS}
+M. Cossarini and S. Sabourau, Marked length spectrum and area of surfaces
+with Anosov geodesic flow, preprint (2026). \arxiv{2610.32489}.
+
+\bibitem{Croke}
+C. B. Croke, Rigidity for surfaces of non-positive curvature,
+\emph{Comment. Math. Helv.} \textbf{65} (1990), no.~1, 150--169.
+\doi{10.1007/BF02566599}.
+
+\bibitem{DAgeneric}
+I. D'Ambrosio, Marked length spectrum rigidity holds outside a set of
+infinite codimension, preprint (2026). \doi{10.5281/zenodo.25591651}.
+
+\bibitem{DAthree}
+I. D'Ambrosio, The marked length spectrum determines a closed negatively
+curved \(3\)-manifold, preprint (2026). \doi{10.5281/zenodo.25645602}.
+
+\bibitem{Farrell}
+F. T. Farrell, \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/farrell8.pdf}{\emph{Lectures on Surgical Methods in Rigidity}},
+Tata Institute of Fundamental Research, Bombay, 1996.
+
+\bibitem{Goel}
+D. Goel, Every time-preserving conjugacy between smooth contact Anosov
+flows is smooth, preprint (2026). \doi{10.5281/zenodo.25645756}.
+
+\bibitem{GRH}
+A. Gogolev and F. Rodriguez Hertz, Smooth rigidity for higher-dimensional
+contact Anosov flows, \emph{Ukrainian Math. J.} \textbf{75} (2024),
+no.~9, 1361--1370. \doi{10.1007/s11253-024-02266-2}.
+
+\bibitem{GRH2}
+A. Gogolev and F. Rodriguez Hertz, Symplecto-rigidity and bootstrap
+for Anosov symplectomorphisms and contact Anosov flows, preprint
+(2026). \arxiv{2609.10769}.
+
+\bibitem{GKL}
+C. Guillarmou, G. Knieper and T. Lefeuvre, Geodesic stretch, pressure
+metric and marked length spectrum rigidity, \emph{Ergodic Theory Dynam.
+Systems} \textbf{42} (2022), no.~3, 974--1022.
+\doi{10.1017/etds.2021.75}.
+
+\bibitem{GL}
+C. Guillarmou and T. Lefeuvre, The marked length spectrum of Anosov
+manifolds, \emph{Ann. of Math.} (2) \textbf{190} (2019), no.~1,
+321--344. \doi{10.4007/annals.2019.190.1.6}.
+
+\bibitem{GLP}
+C. Guillarmou, T. Lefeuvre and G. P. Paternain, Marked length spectrum
+rigidity for Anosov surfaces, \emph{Duke Math. J.} \textbf{174} (2025),
+no.~1, 131--157. \doi{10.1215/00127094-2024-0022}.
+
+\bibitem{Ham93}
+U. Hamenst\"adt, Regularity of time-preserving conjugacies for contact
+Anosov flows with \(C^1\)-Anosov splitting, \emph{Ergodic Theory Dynam.
+Systems} \textbf{13} (1993), no.~1, 65--72.
+\doi{10.1017/S0143385700007203}.
+
+\bibitem{Ham99}
+U. Hamenst\"adt, Cocycles, symplectic structures and intersection,
+\emph{Geom. Funct. Anal.} \textbf{9} (1999), no.~1, 90--140.
+\doi{10.1007/s000390050082}.
+
+\bibitem{Bourbaki}
+U. Hamenst\"adt, Local marked length spectrum rigidity (after Colin
+Guillarmou and Thibault Lefeuvre), S\'eminaire Bourbaki, Exp.~1189,
+\emph{Ast\'erisque} \textbf{438} (2022), 335--352. \doi{10.24033/ast.1190}.
+
+\bibitem{Hass}
+B. Hasselblatt, Horospheric foliations and relative pinching,
+\emph{J. Differential Geom.} \textbf{39} (1994), no.~1, 57--63.
+\doi{10.4310/jdg/1214454676}.
+
+\bibitem{Liv}
+A. N. Liv\v{s}ic, Cohomology of dynamical systems,
+\emph{Math. USSR-Izv.} \textbf{6} (1972), no.~6, 1278--1301.
+\doi{10.1070/IM1972v006n06ABEH001919}.
+
+\bibitem{Otal}
+J.-P. Otal, Le spectre marqu\'e des longueurs des surfaces \`a courbure
+n\'egative, \emph{Ann. of Math.} (2) \textbf{131} (1990), no.~1,
+151--162. \doi{10.2307/1971511}.
+
+\bibitem{WP}
+P. Wu and Q. Peng, Smooth conjugacy of contact Anosov flows and volume
+from marked lengths, preprint (2026). \doi{10.5281/zenodo.25645687}.
+\end{thebibliography}
+\end{document}

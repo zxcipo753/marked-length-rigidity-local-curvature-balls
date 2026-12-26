@@ -1,0 +1,49 @@
+{
+  "title": "Marked length spectrum rigidity under a curvature condition on balls",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Let two smooth closed connected Riemannian manifolds of the same dimension n ≥ 3 have equal marked length spectra under an isomorphism of fundamental groups. Suppose the source geodesic flow is Anosov. At each target point y, assume there exists a positive number a such that a² ≤ −sec ≤ 3a²/2 on the entire closed ball of radius 10/a centered at y. We prove that an isometry realizes the marking up to inner automorphism. Every time-preserving topological conjugacy under these geometric hypotheses is the differential of an isometry followed by a constant time translation.</p><p>The condition allows a different scale on each ball. For every n ≥ 3 we construct targets with any prescribed ratio greater than one between the largest and smallest sectional curvature magnitudes. The constant-scale case includes all targets with sectional curvature in [−3/2, −1] after rescaling.</p><p>We localize the projected image of each unit sphere under a reversal-normalized conjugacy. A comparison in de Sitter space and a Gaussian transport inequality bound the mean logarithmic angular Jacobian by 49/100 of the mean curvature energy on that sphere. The integrated orbit inequality has coefficient 1/2, forcing the projected image to be a point. A varying curvature profile on closed three-manifolds shows that the corresponding inequality can fail on isolated Legendrian spheres even as their projected diameters tend to zero.</p>",
+  "notes": "Qian Peng is the corresponding author (zxcipo753@gmail.com).",
+  "keywords": [
+    "marked length spectrum",
+    "Anosov geodesic flow",
+    "negative sectional curvature",
+    "curvature pinching",
+    "Burns–Katok conjecture",
+    "geometric rigidity",
+    "Gaussian transport"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/marked-length-rigidity-local-curvature-balls",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.5281/zenodo.25645687",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.5281/zenodo.25645602",
+      "scheme": "doi",
+      "relation": "cites"
+    }
+  ]
+}
